@@ -82,14 +82,18 @@ export const hu = {
     // Előtte / utána csúszka egy felújított oldal projektoldalán (ui/BeforeAfter.tsx).
     compare: "előtte és utána",
     compareView: "Nézet",
+    comparePages: "Oldal",
     compareHint: "Húzd a csúszkát",
     compareSlider: "Előtte és utána: mennyi látszik az új oldalból",
     desktop: "Asztali",
     mobile: "Mobil",
     before: "Előtte",
     after: "Utána",
-    beforeAlt: { desktop: "A régi oldal kezdőlapja asztali nézetben", mobile: "A régi oldal kezdőlapja telefonon" },
-    afterAlt: { desktop: "Az új oldal kezdőlapja asztali nézetben", mobile: "Az új oldal kezdőlapja telefonon" },
+    // Az oldalpár képeinek alt szövege (a lapváltó felirata és a nézet alapján).
+    beforeAlt: (page: string, view: "desktop" | "mobile") => `Régi oldal – ${page}, ${view === "desktop" ? "asztali" : "telefonos"} nézet`,
+    afterAlt: (page: string, view: "desktop" | "mobile") => `Új oldal – ${page}, ${view === "desktop" ? "asztali" : "telefonos"} nézet`,
+    // Link a csúszka alatt a régi oldal statikus archív másolatára (public/archivum/...).
+    archive: "A régi oldal teljes archív másolata",
     // A szekció címe melletti link a „Minden projektem” oldalra; csak akkor látszik, ha nem fér ki minden (darabszámmal).
     allLink: "Minden munkám",
     // Projektoldal galériája (ui/Gallery.tsx): a blokk címe, a két csoport (az admin mindig elöl) és a nagyító ablak gombjai.

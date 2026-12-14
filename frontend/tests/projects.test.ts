@@ -1,8 +1,8 @@
 // A projektadatok (content/projects.ts) szabályai: minden szöveg mindkét nyelven, a keresőkbe kerülő cím és leírás
-// hossza, a galéria limitje és képei, a kiemelések limitje. Új projekt felvételekor ezek őrzik a szabályokat.
+// hossza, a galéria limitje és képei, az előtte / utána oldalpárok, a kiemelések limitje. Új projekt felvételekor ezek őrzik a szabályokat.
 import { describe, expect, it } from "vitest";
 
-import { projects, SCREENSHOT_LIMIT } from "../src/content/projects.ts";
+import { COMPARISON_PAGE_LIMIT, projects, SCREENSHOT_LIMIT } from "../src/content/projects.ts";
 import { OWNER } from "../src/content/site.ts";
 import { messages } from "../src/i18n/index.ts";
 import { HOME_LIMIT } from "../src/utils/featured.ts";
@@ -47,6 +47,28 @@ describe("projektek", () => {
         expect(shot.srcSet, `${project.slug}: ${shot.caption.hu}`).toMatch(/^\S+ 800w, \S+ \d{4}w$/);
       }
       if (project.screenshotNote) for (const lang of LANGS) expect(project.screenshotNote[lang].trim()).not.toBe("");
+    }
+  });
+
+  it(`az előtte / utána csúszkán legfeljebb ${COMPARISON_PAGE_LIMIT} oldalpár, mindegyik két nyelvű felirattal, mindkét nézet mindkét képével`, () => {
+    const compared = projects.filter((project) => project.comparison);
+    expect(compared.length).toBeGreaterThan(0);
+    for (const project of compared) {
+      const { pages, note } = project.comparison!;
+      expect(pages.length, project.slug).toBeGreaterThan(0);
+      expect(pages.length, project.slug).toBeLessThanOrEqual(COMPARISON_PAGE_LIMIT);
+      for (const lang of LANGS) {
+        const labels = pages.map((page) => page.label[lang].trim());
+        expect(labels.every(Boolean), `${project.slug} (${lang})`).toBe(true);
+        expect(new Set(labels).size, `${project.slug} (${lang}): ismétlődő felirat`).toBe(labels.length);
+        if (note) expect(note[lang].trim()).not.toBe("");
+      }
+      for (const page of pages) {
+        for (const shot of [page.shots.desktop.before, page.shots.desktop.after]) {
+          expect(shot.srcSet, `${project.slug}: ${page.label.hu}`).toMatch(/^\S+ 1200w, \S+ 2400w$/);
+        }
+        for (const shot of [page.shots.mobile.before, page.shots.mobile.after]) expect(shot.src, `${project.slug}: ${page.label.hu}`).toMatch(/\.webp$/);
+      }
     }
   });
 

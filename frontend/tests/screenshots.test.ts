@@ -1,5 +1,7 @@
 // A galériaképek (assets/projects/<slug>/admin-*.webp, site-*.webp) 16:9-esek: a nagyító ablak (ui/Gallery.tsx) a
 // kép keretét betöltés előtt 16:9-re méretezi, hogy lapozáskor semmi ne ugorjon el. Más arányú kép itt megbukik.
+// Az előtte / utána képek ({old,new}-*.webp) pontosan a csúszka keretének méretei (ui/BeforeAfter.tsx: 1536×864 és
+// 390×844 px-es ablak 2×-es képe), különben a keret levágná vagy a két kép elcsúszna egymáshoz képest.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -31,5 +33,27 @@ describe("galériaképek", () => {
   it.each(shots)("%s 16:9-es", (file) => {
     const { width, height } = webpSize(file);
     expect(Math.abs(width / height - 16 / 9), `${width}×${height}`).toBeLessThan(0.01);
+  });
+});
+
+const pairs = readdirSync(ROOT, { recursive: true, encoding: "utf8" })
+  .filter((file) => /(^|[\\/])(old|new)-[^\\/]+\.webp$/.test(file))
+  .map((file) => join(ROOT, file));
+const PAIR_SIZES: Record<string, { width: number; height: number }> = {
+  "desktop-1200": { width: 1200, height: 675 },
+  "desktop-2400": { width: 2400, height: 1350 },
+  "mobile-780": { width: 780, height: 1688 },
+};
+
+describe("előtte / utána képek", () => {
+  it("vannak, és minden régi képnek van új párja", () => {
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const file of pairs.filter((path) => /[\\/]old-/.test(path))) expect(pairs).toContain(file.replace(/([\\/])old-/, "$1new-"));
+  });
+
+  it.each(pairs)("%s a keret méretével egyezik", (file) => {
+    const size = PAIR_SIZES[/-((?:desktop|mobile)-\d+)\.webp$/.exec(file)?.[1] ?? ""];
+    expect(size, "ismeretlen méretváltozat").toBeDefined();
+    expect(webpSize(file)).toEqual(size);
   });
 });

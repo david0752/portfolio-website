@@ -27,8 +27,8 @@ export interface Project {
   repo?: string;
   // Képernyőkép (src/assets/projects/<slug>/); amíg nincs, terminálpanel jelenik meg helyette.
   image?: string;
-  // Felújított oldalnál: a régi és az új kezdőlap képernyőképe, asztali és mobil nézetben. Ha van, a projektoldal
-  // tetején az előtte / utána csúszka áll a projektkép helyett (ui/BeforeAfter.tsx).
+  // Felújított oldalnál: a régi és az új oldal képernyőképei oldalpáronként (pl. Főoldal, Programok), asztali és mobil
+  // nézetben. Ha van, a projektoldal tetején az előtte / utána csúszka áll a projektkép helyett (ui/BeforeAfter.tsx).
   comparison?: Comparison;
   // Képernyőképek a projektoldal galériájához (ui/Gallery.tsx), legfeljebb SCREENSHOT_LIMIT. A nem nyilvános (admin)
   // felület képei mindig elöl állnak, mert azokat a látogató máshol nem láthatja.
@@ -52,7 +52,20 @@ export interface ComparisonShot {
   srcSet?: string;
 }
 
-export type Comparison = Record<ComparisonView, { before: ComparisonShot; after: ComparisonShot }>;
+// Egy oldalpár: a régi oldal egy aloldala és az új oldal megfelelője, a lapváltó felirata nyelvenként.
+export interface ComparisonPage {
+  label: Record<Lang, string>;
+  shots: Record<ComparisonView, { before: ComparisonShot; after: ComparisonShot }>;
+}
+
+export interface Comparison {
+  // Legfeljebb COMPARISON_PAGE_LIMIT pár (content/projects.ts); az első a kezdőlap.
+  pages: ComparisonPage[];
+  // A régi oldal statikus archív másolatának címe (public/archivum/...), link a csúszka alatt.
+  archive?: string;
+  // Halvány megjegyzés a csúszka alatt (pl. hogy az új oldal képein mintaadatok vannak).
+  note?: Record<Lang, string>;
+}
 
 // Egy galériakép: felirat nyelvenként (ez az alt szöveg is), és hogy az admin (nem nyilvános) felületről való-e.
 export interface Screenshot extends ComparisonShot {
