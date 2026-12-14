@@ -3,36 +3,62 @@
  * Új projekt = új elem a tömbben. Csak valós, jóváhagyott tartalom kerülhet ide.
  */
 
-// Kunmadaras előtte / utána: a régi WordPress-oldal (kunmadarasdrift.hu, 2026. november) és az új oldal kezdőlapja,
-// 1536×864 és 390×844 px-es ablakban, kétszeres felbontásban készült képernyőképek (WebP, előre méretezve).
-import kdNewDesktop1200 from "../assets/projects/kunmadaras-drift/new-desktop-1200.webp?url";
-import kdNewDesktop2400 from "../assets/projects/kunmadaras-drift/new-desktop-2400.webp?url";
-import kdNewMobile from "../assets/projects/kunmadaras-drift/new-mobile-780.webp?url";
-import kdOldDesktop1200 from "../assets/projects/kunmadaras-drift/old-desktop-1200.webp?url";
-import kdOldDesktop2400 from "../assets/projects/kunmadaras-drift/old-desktop-2400.webp?url";
-import kdOldMobile from "../assets/projects/kunmadaras-drift/old-mobile-780.webp?url";
 // Iskolai projekt képe: a PollakFind az élő oldalról (Info VI → Aula útvonal).
 import pollakfindImage from "../assets/projects/pollakfind/pollakfind.webp?url";
 import type { Lang } from "../i18n/index.ts";
-import type { Project, Screenshot } from "../types/project.ts";
+import type { ComparisonPage, ComparisonShot, Project, Screenshot } from "../types/project.ts";
 
 // Legfeljebb ennyi galériakép lehet projektenként; ha több, a build hibával megáll.
 export const SCREENSHOT_LIMIT = 12;
+// Legfeljebb ennyi oldalpár lehet az előtte / utána csúszkán (a lapváltó telefonon is két sorban elfér).
+export const COMPARISON_PAGE_LIMIT = 6;
+
+// Egy képfájl-család („<slug>/<név>-<szélesség>.webp”) méretei a globból, a legkisebb elöl. Elírt név = buildhiba.
+function sizesOf(files: Record<string, string>, name: string): { url: string; width: number }[] {
+  const sizes = Object.entries(files)
+    .map(([file, url]) => ({ url, width: Number(file.match(new RegExp(`/${name}-(\\d+)\\.webp$`))?.[1]) }))
+    .filter((size) => size.width)
+    .sort((a, b) => a.width - b.width);
+  if (!sizes.length) throw new Error(`Hiányzó kép: assets/projects/${name}-<szélesség>.webp`);
+  return sizes;
+}
 
 // A galériaképek (assets/projects/<slug>/admin-*.webp és site-*.webp) URL-jei, méretenként külön fájlban
 // (pl. admin-stats-800.webp, admin-stats-2400.webp). Kunmadaras: bemutató adatbázisból, kitalált nevekkel;
 // PollakFind: az élő oldalról.
 const shotFiles = import.meta.glob<string>("../assets/projects/*/{admin,site}-*.webp", { eager: true, query: "?url", import: "default" });
 
-// Galériakép a „<slug>/<név>” fájlcsaládból: a legkisebb méret a src, mind a srcSet-ben. Elírt név = buildhiba.
+// Galériakép a „<slug>/<név>” fájlcsaládból: a legkisebb méret a src, mind a srcSet-ben.
 function screenshot(name: string, caption: Record<Lang, string>, admin = false): Screenshot {
-  const sizes = Object.entries(shotFiles)
-    .map(([file, url]) => ({ url, width: Number(file.match(new RegExp(`/${name}-(\\d+)\\.webp$`))?.[1]) }))
-    .filter((size) => size.width)
-    .sort((a, b) => a.width - b.width);
-  if (!sizes.length) throw new Error(`Hiányzó galériakép: assets/projects/${name}-<szélesség>.webp`);
+  const sizes = sizesOf(shotFiles, name);
   return { src: sizes[0].url, srcSet: sizes.map((size) => `${size.url} ${size.width}w`).join(", "), caption, admin };
 }
+
+// Az előtte / utána csúszka képei (assets/projects/<slug>/{old,new}-<oldal>-{desktop,mobile}-<szélesség>.webp):
+// 1536×864 és 390×844 px-es ablakban, kétszeres felbontásban készült első képernyők (tools/archive/pairs.ts),
+// asztali 1200 + 2400, mobil 780 px széles WebP.
+const pairFiles = import.meta.glob<string>("../assets/projects/*/{old,new}-*.webp", { eager: true, query: "?url", import: "default" });
+
+function pairShot(name: string): ComparisonShot {
+  const sizes = sizesOf(pairFiles, name);
+  return sizes.length > 1 ? { src: sizes[0].url, srcSet: sizes.map((size) => `${size.url} ${size.width}w`).join(", ") } : { src: sizes[0].url };
+}
+
+// Egy oldalpár a „<slug>/<oldal>” nevű képekből (pl. kunmadaras-drift/events), a lapváltó feliratával.
+function comparisonPage(name: string, label: Record<Lang, string>): ComparisonPage {
+  const [slug, page] = name.split("/");
+  const view = (kind: "desktop" | "mobile") => ({ before: pairShot(`${slug}/old-${page}-${kind}`), after: pairShot(`${slug}/new-${page}-${kind}`) });
+  return { label, shots: { desktop: view("desktop"), mobile: view("mobile") } };
+}
+
+// Kunmadaras: a régi WordPress-oldal (kunmadarasdrift.hu) és az új oldal megfelelő aloldalai.
+const kunmadarasPages = [
+  comparisonPage("kunmadaras-drift/home", { hu: "Főoldal", en: "Home" }),
+  comparisonPage("kunmadaras-drift/events", { hu: "Programok", en: "Events" }),
+  comparisonPage("kunmadaras-drift/drivers", { hu: "Pilótáknak", en: "Drivers" }),
+  comparisonPage("kunmadaras-drift/gallery", { hu: "Galéria", en: "Gallery" }),
+  comparisonPage("kunmadaras-drift/contact", { hu: "Kapcsolat", en: "Contact" }),
+];
 
 export const projects: Project[] = [
   {
@@ -81,13 +107,15 @@ export const projects: Project[] = [
     },
     tags: ["React", "TypeScript", "Tailwind CSS", "Express", "PostgreSQL"],
     status: { hu: "Funkcionálisan kész, élesítés előtt", en: "Functionally complete, launch pending" },
-    image: kdNewDesktop1200,
+    image: kunmadarasPages[0].shots.desktop.after.src,
+    // A régi oldal teljes, szkriptek nélküli másolata (tools/archive/build.ts), link a csúszka alatt.
     comparison: {
-      desktop: {
-        before: { src: kdOldDesktop1200, srcSet: `${kdOldDesktop1200} 1200w, ${kdOldDesktop2400} 2400w` },
-        after: { src: kdNewDesktop1200, srcSet: `${kdNewDesktop1200} 1200w, ${kdNewDesktop2400} 2400w` },
+      pages: kunmadarasPages,
+      archive: "/archivum/kunmadaras-drift/",
+      note: {
+        hu: "Az új oldal képei az ügyfélbemutatóról készültek, részben mintaadatokkal.",
+        en: "The new site's screenshots come from the client preview, partly with demo data.",
       },
-      mobile: { before: { src: kdOldMobile }, after: { src: kdNewMobile } },
     },
     screenshots: [
       screenshot("kunmadaras-drift/admin-stats", { hu: "Statisztika: látogatók és legnézettebb oldalak", en: "Statistics: visitors and most viewed pages" }, true),
@@ -166,6 +194,8 @@ export const projects: Project[] = [
 for (const project of projects) {
   const count = project.screenshots?.length ?? 0;
   if (count > SCREENSHOT_LIMIT) throw new Error(`Legfeljebb ${SCREENSHOT_LIMIT} galériakép lehet projektenként, a(z) ${project.slug} projektnél ${count} van`);
+  const pages = project.comparison?.pages.length ?? 0;
+  if (pages > COMPARISON_PAGE_LIMIT) throw new Error(`Legfeljebb ${COMPARISON_PAGE_LIMIT} oldalpár lehet a csúszkán, a(z) ${project.slug} projektnél ${pages} van`);
 }
 
 /**
