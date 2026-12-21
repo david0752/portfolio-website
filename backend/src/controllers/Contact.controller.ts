@@ -24,6 +24,8 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
     const { success } = await env.CONTACT_LIMITER.limit({ key: ip });
     if (!success) throw new HttpError(429, "Túl sok üzenetet küldtél. Próbáld újra később.");
 
+    // A bevallott méretet a beolvasás előtt nézzük, így egy nagy törzs nem foglal memóriát.
+    if (Number(request.headers.get("Content-Length")) > MAX_BODY_BYTES) throw new HttpError(413, "A kérés túl nagy.");
     const raw = await request.text();
     if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) throw new HttpError(413, "A kérés túl nagy.");
 

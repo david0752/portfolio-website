@@ -15,10 +15,7 @@ export class HttpError extends Error {
 }
 
 export function jsonResponse(status: number, message: string): Response {
-  return Response.json(
-    { message },
-    { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } },
-  );
+  return Response.json({ message }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 export function errorResponse(error: unknown): Response {

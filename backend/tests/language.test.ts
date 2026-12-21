@@ -4,6 +4,7 @@
  * biztonsági fejléceket. A Worker fetch függvényét hívják hamis ASSETS-szel.
  */
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { acceptsHungarian, englishPath } from "../src/middleware/LanguageRedirect.middleware.js";
@@ -39,6 +40,32 @@ describe("acceptsHungarian", () => {
     expect(acceptsHungarian("en-GB,en;q=0.9")).toBe(false);
     expect(acceptsHungarian("de-DE, hu;q=0")).toBe(false);
     expect(acceptsHungarian("hun")).toBe(false);
+  });
+});
+
+describe("biztonsági fejlécek", () => {
+  it("minden válaszon ott vannak: oldal, nyelvi átirányítás, API-hiba", async () => {
+    const responses = [
+      await visit("/", { "Accept-Language": "hu" }),
+      await visit("/", { "Accept-Language": "en-US" }),
+      await visit("/api/nincs-ilyen"),
+      await visit("/api/contact"),
+    ];
+    expect(responses.map((response) => response.status)).toEqual([200, 302, 404, 405]);
+    for (const { headers } of responses) {
+      expect(headers.get("X-Frame-Options")).toBe("DENY");
+      expect(headers.get("X-Content-Type-Options")).toBe("nosniff");
+      expect(headers.get("Strict-Transport-Security")).toContain("max-age=63072000");
+      expect(headers.get("Cross-Origin-Opener-Policy")).toBe("same-origin");
+    }
+  });
+
+  it("a statikus fájlok listája (_headers) ugyanaz, mint a Workeré", async () => {
+    const block = readFileSync(new URL("../../frontend/public/_headers", import.meta.url), "utf8").split("\n/*")[1].split(/\r?\n\r?\n/)[0];
+    const { headers } = await visit("/api/nincs-ilyen");
+    const rules = block.trim().split(/\r?\n/).map((line) => line.trim().split(/: (.*)/));
+    expect(rules).toHaveLength(6);
+    for (const [name, value] of rules) expect(headers.get(name)).toBe(value);
   });
 });
 
