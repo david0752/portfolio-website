@@ -27,6 +27,7 @@ type SectionId = (typeof SECTIONS)[number];
 // Blokkok, amelyeknek nincs saját menüpontjuk: egy másik pont alá tartoznak, ott az a pont kap kiemelést.
 const PARENT: Record<string, SectionId> = {
   automatizalas: "munkak",
+  sajat: "munkak",
   stack: "rolam",
 };
 

@@ -1,6 +1,6 @@
 /**
  * Projektoldal képgalériája (React-sziget, client:visible a views/Projekt.astro-ban). A képernyőképek két csoportban
- * állnak: elöl az admin (nem nyilvános) felület, mert azt a látogató máshol nem láthatja, utána a nyilvános oldal.
+ * állnak: elöl az admin (nem nyilvános) felület, mert azt a látogató máshol nem láthatja, utána a nyilvános oldal. Ha csak egy csoport van (pl. egy program képei), nincs csoportcím.
  * Egy képre kattintva az oldalon belül nyílik meg nagyban (natív <dialog> showModal-lal: Esc bezárja, a fókusz bent
  * marad, bezáráskor visszaáll a képre). Ott: lapozás a kép két szélén középen álló gombokkal vagy a nyilakkal (a lista
  * végén megáll), nagyítás a
@@ -110,8 +110,8 @@ export function Gallery({ shots, lang }: Props) {
       <div className="space-y-10 md:space-y-12">
         {groups.map((group, index) => (
           <div key={group.label} data-reveal style={{ "--i": index } as CSSProperties}>
-            <h3 className="font-mono text-xs font-normal tracking-[0.08em] text-muted uppercase">{group.label}</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 md:mt-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-8">
+            {groups.length > 1 && <h3 className="mb-4 text-base font-semibold md:mb-5">{group.label}</h3>}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-8">
               {group.items.map((item, i) => (
                 <li key={item.src}>
                   <button type="button" aria-haspopup="dialog" onClick={() => open(group.start + i)} className="group block w-full text-left">
@@ -147,9 +147,12 @@ export function Gallery({ shots, lang }: Props) {
       >
         <div data-close className="flex h-full flex-col pb-4">
           <div data-close className="flex items-center justify-between gap-4 px-4 pt-4 md:px-6">
-            <p className="font-mono text-xs text-muted">
-              {current + 1} / {ordered.length} · {shot.admin ? t.shotsAdmin : t.shotsSite}
-            </p>
+            <div className="flex flex-wrap items-baseline gap-x-4 text-sm">
+              <p className="text-ink tabular-nums">
+                {current + 1} / {ordered.length}
+              </p>
+              {groups.length > 1 && <p className="text-muted">{shot.admin ? t.shotsAdmin : t.shotsSite}</p>}
+            </div>
             <div className="flex gap-2">
               <button type="button" aria-pressed={zoomed} aria-label={zoomed ? t.zoomOut : t.zoomIn} onClick={() => setZoomed(!zoomed)} className={control}>
                 <Icon>

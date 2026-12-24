@@ -79,7 +79,7 @@ export function Adatvedelem({ lang }: { lang: Lang }) {
   return (
     <article className="mx-auto max-w-3xl px-5 py-24 md:px-8 md:py-32">
       <h1 className="text-[clamp(1.75rem,2vw+1rem,2.5rem)] font-semibold tracking-[-0.02em]">{content.title}</h1>
-      <p className="mt-3 font-mono text-xs tracking-[0.08em] text-muted uppercase">
+      <p className="mt-3 text-sm text-muted">
         {content.updated}: {UPDATED}
       </p>
       <div className="mt-12 space-y-10">

@@ -27,13 +27,13 @@ export function Rolam({ lang, children }: { lang: Lang; children: ReactNode }) {
   const t = messages(lang).about;
 
   return (
-    <section id="rolam" className="border-t border-line bg-band">
+    <section id="rolam" className="bg-band">
       <div className="mx-auto max-w-280 px-5 py-18 md:px-8 md:py-24 xl:px-0">
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+            <SectionHeading title={t.title} />
           </div>
-          <div data-reveal className="space-y-4 leading-relaxed lg:col-span-6 lg:pt-11">
+          <div data-reveal className="space-y-4 leading-relaxed lg:col-span-6 lg:pt-1.5">
             {t.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

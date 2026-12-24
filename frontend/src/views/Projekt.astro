@@ -16,10 +16,11 @@ import { messages, paths, type Lang } from "../i18n/index.ts";
 
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const t = messages(lang);
-const all = await caseStudies();
-const project = all.find((item) => item.slug === slug)!;
-// A lista végén nincs következő projekt, helyette a CaseStudy a lista szekciójába visz vissza.
-const next = all[all.indexOf(project) + 1];
+const project = caseStudies.find((item) => item.slug === slug)!;
+const group = caseStudies.filter((item) => Boolean(item.own) === Boolean(project.own));
+// A következő projekt ugyanabból a csoportból (ügyfélmunka vagy saját program); a végén nincs, helyette a CaseStudy a
+// projektek listájához visz.
+const next = group[group.indexOf(project) + 1];
 const jsonLd = caseStudyJsonLd(lang, Astro.site!, new URL(Astro.url.pathname, Astro.site).href, project, OWNER.name[lang]);
 ---
 

@@ -11,20 +11,20 @@ import { CONTACT_EMAIL, CONTACT_GMAIL_URL, CONTACT_PHONE, CONTACT_PHONE_URL } fr
 import { SectionHeading } from "../components/ui/SectionHeading.tsx";
 import { SocialLinks } from "../components/ui/SocialLinks.tsx";
 
-const copyButton = "rounded-md border border-line px-2.5 py-1 font-mono text-xs text-body transition-colors lg:hover:border-accent lg:hover:text-ink";
+const copyButton = "rounded-md border border-line px-2.5 py-1 text-xs text-body transition-colors lg:hover:border-accent lg:hover:text-ink";
 
 export function Kapcsolat({ lang, children }: { lang: Lang; children: ReactNode }) {
   const t = messages(lang);
 
   return (
-    <section id="kapcsolat" className="border-t border-line">
+    <section id="kapcsolat">
       <div className="mx-auto grid max-w-280 gap-12 px-5 py-18 md:px-8 md:py-24 lg:grid-cols-12 xl:px-0 xl:py-32">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} lead={t.contact.lead} />
-          <dl className="mt-10 border-b border-line">
-            <div className="border-t border-line py-5">
-              <dt className="font-mono text-xs tracking-[0.08em] text-muted uppercase">{t.contact.emailLabel}</dt>
-              <dd className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <SectionHeading title={t.contact.title} lead={t.contact.lead} />
+          <dl className="mt-10 space-y-7">
+            <div>
+              <dt className="text-sm text-muted">{t.contact.emailLabel}</dt>
+              <dd className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a
                   href={CONTACT_GMAIL_URL}
                   target="_blank"
@@ -39,9 +39,9 @@ export function Kapcsolat({ lang, children }: { lang: Lang; children: ReactNode 
                 </button>
               </dd>
             </div>
-            <div className="border-t border-line py-5">
-              <dt className="font-mono text-xs tracking-[0.08em] text-muted uppercase">{t.contact.phoneLabel}</dt>
-              <dd className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-lg">
+            <div>
+              <dt className="text-sm text-muted">{t.contact.phoneLabel}</dt>
+              <dd className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-lg">
                 {/* Telefonon tárcsáz, laptopon sima szöveg másolás gombbal. */}
                 <a href={CONTACT_PHONE_URL} className="text-accent lg:hidden">
                   {CONTACT_PHONE}
@@ -53,8 +53,8 @@ export function Kapcsolat({ lang, children }: { lang: Lang; children: ReactNode 
                 </button>
               </dd>
             </div>
-            <div className="border-t border-line py-5">
-              <dt className="font-mono text-xs tracking-[0.08em] text-muted uppercase">{t.contact.profilesLabel}</dt>
+            <div>
+              <dt className="text-sm text-muted">{t.contact.profilesLabel}</dt>
               <dd className="mt-3">
                 <SocialLinks withLabels />
               </dd>

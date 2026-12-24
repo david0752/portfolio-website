@@ -31,7 +31,6 @@ export const en: Messages = {
     secondary: "Contact",
   },
   automation: {
-    eyebrow: "automation",
     title: "If you do it by hand every week, a system can do it for you.",
     lead: "I find the repetitive steps in your work and build a system that handles them for you.",
     weekLabel: "Drag through the week",
@@ -82,7 +81,6 @@ export const en: Messages = {
     cta: "Tell me what you'd automate",
   },
   work: {
-    eyebrow: "work",
     title: "My projects",
     lead: "Websites and web systems built for clients.",
     caseStudySoon: "Details coming soon",
@@ -90,15 +88,15 @@ export const en: Messages = {
     details: "Details",
     features: "Features",
     allWork: "All work",
-    highlights: "highlights",
-    decisions: "technical decisions",
-    stack: "stack",
+    highlights: "Highlights",
+    decisions: "Technical decisions",
+    stack: "Technologies",
     live: "Live site",
     source: "Source code",
     next: "Next project",
     discuss: "Let's talk about your project",
     screenshotSoon: "Screenshot coming soon",
-    compare: "before and after",
+    compare: "Before and after",
     compareView: "View",
     comparePages: "Page",
     compareHint: "Drag the slider",
@@ -111,7 +109,7 @@ export const en: Messages = {
     afterAlt: (page: string, view: "desktop" | "mobile") => `New site – ${page}, ${view === "desktop" ? "desktop" : "phone"} view`,
     archive: "Full archived copy of the old site",
     allLink: "All my work",
-    screenshots: "screenshots",
+    screenshots: "Screenshots",
     shotsAdmin: "Admin interface",
     shotsSite: "Public site",
     shotClose: "Close",
@@ -120,12 +118,18 @@ export const en: Messages = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
   },
+  own: {
+    title: "For my own use",
+    lead: "Programs I wrote for myself to cut down on manual work.",
+    allLink: "All my own programs",
+    featuresTitle: "What does it do?",
+  },
   projects: {
     title: "All my projects",
-    lead: "The websites and web systems I built for clients, in one place.",
+    clients: "For clients",
+    lead: "The websites and systems I built for clients, followed by the programs I wrote for myself.",
   },
   about: {
-    eyebrow: "about",
     title: "From complex admin to a few clicks.",
     intro: [
       "I'm Dávid Szántó from Tiszasas, Hungary. What draws me most in development is automation: I like building solutions that make other people's work simpler.",
@@ -166,7 +170,6 @@ export const en: Messages = {
     ],
   },
   stack: {
-    eyebrow: "stack",
     title: "What I work with",
     groups: {
       languages: "Languages",
@@ -178,7 +181,6 @@ export const en: Messages = {
     },
   },
   contact: {
-    eyebrow: "contact",
     title: "Have a project in mind?",
     lead: "Tell me briefly how I can help. I usually reply within one or two working days.",
     emailLabel: "E-mail",
@@ -215,7 +217,6 @@ export const en: Messages = {
     privacy: "Privacy",
   },
   notFound: {
-    code: "404",
     title: "Page not found",
     lead: "There may be a typo in the address, or the page no longer exists.",
     back: "Back to home",
@@ -223,7 +224,7 @@ export const en: Messages = {
   descriptions: {
     home: "Dávid Szántó, software developer: websites and web systems from plan to launch, built with React and Node.js, with an admin anyone can use.",
     privacy: "How I handle the data you enter in the contact form.",
-    projects: "All projects by Dávid Szántó: websites and web systems built for clients, with screenshots and technical decisions.",
+    projects: "All projects by Dávid Szántó: websites built for clients and programs for his own use, with screenshots and technical decisions.",
   },
   pageTitles: {
     home: "Dávid Szántó – Software developer | Websites and web systems",

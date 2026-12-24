@@ -13,11 +13,11 @@ export function Automatizalas({ lang, children }: { lang: Lang; children: ReactN
   const t = messages(lang).automation;
 
   return (
-    <section id="automatizalas" className="border-t border-line bg-band">
+    <section id="automatizalas" className="bg-band">
       <div className="mx-auto max-w-280 px-5 py-18 md:px-8 md:py-24 xl:px-0">
         <div className="grid gap-x-16 gap-y-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow={t.eyebrow} title={t.title} />
+            <SectionHeading title={t.title} />
           </div>
           <p data-reveal className="lg:col-span-5">
             {t.lead}

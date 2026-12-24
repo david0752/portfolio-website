@@ -1,7 +1,7 @@
 ---
 /**
  * Kezdőlap mindkét nyelvre (pages/index.astro és pages/en/index.astro adja a nyelvet):
- * Hero, Automatizálás, Munkák, Rólam, Stack, Kapcsolat. React-sziget csak az, amihez a látogató hozzányúl (a hét
+ * Hero, Automatizálás, Munkák, Saját használatra, Rólam, Stack, Kapcsolat. React-sziget csak az, amihez a látogató hozzányúl (a hét
  * csúszkája, a mini admin, a kapcsolati űrlap), és az is csak akkor töltődik be, amikor odagörget (client:visible).
  * Itt készül a kezdőlap strukturált adata is (JSON-LD: személy, weboldal, profilok).
  */
@@ -11,11 +11,12 @@ import { Hero } from "../sections/Hero.tsx";
 import { Kapcsolat } from "../sections/Kapcsolat.tsx";
 import { Munkak } from "../sections/Munkak.tsx";
 import { Rolam } from "../sections/Rolam.tsx";
+import { SajatProgramok } from "../sections/SajatProgramok.tsx";
 import { Stack } from "../sections/Stack.tsx";
 import { ApprovalDemo } from "../components/ui/ApprovalDemo.tsx";
 import { ContactForm } from "../components/ui/ContactForm.tsx";
 import { WeekPlanner } from "../components/ui/WeekPlanner.tsx";
-import { allProjects } from "../content/projects.ts";
+import { clientProjects, ownProjects } from "../content/projects.ts";
 import { pickForHome } from "../utils/featured.ts";
 import { profileJsonLd } from "../content/site.ts";
 import { messages, paths, type Lang } from "../i18n/index.ts";
@@ -24,8 +25,6 @@ const { lang } = Astro.props as { lang: Lang };
 const t = messages(lang);
 const site = Astro.site!;
 
-// Élesben csak a valódi projektek, fejlesztői módban a példakártyák is (allProjects).
-const projects = await allProjects();
 const jsonLd = profileJsonLd(lang, site, new URL(Astro.url.pathname, site).href, t.hero.role, t.descriptions.home);
 ---
 
@@ -40,7 +39,8 @@ const jsonLd = profileJsonLd(lang, site, new URL(Astro.url.pathname, site).href,
   <Automatizalas lang={lang}>
     <WeekPlanner client:visible lang={lang} />
   </Automatizalas>
-  <Munkak lang={lang} projects={pickForHome(projects)} total={projects.length} />
+  <Munkak lang={lang} projects={pickForHome(clientProjects)} total={clientProjects.length} />
+  <SajatProgramok lang={lang} projects={pickForHome(ownProjects)} total={ownProjects.length} />
   <Rolam lang={lang}>
     <ApprovalDemo client:visible lang={lang} />
   </Rolam>

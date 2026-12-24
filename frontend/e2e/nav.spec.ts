@@ -1,5 +1,5 @@
 // A felső menü (nagy képernyőn a középső pirula) azt a menüpontot emeli ki, amelyik blokk éppen a képernyő közepén
-// van. A menü csak négy pontos (Főoldal, Munkáim, Rólam, Kapcsolat): az Automatizálás a Munkáim,
+// van. A menü csak négy pontos (Főoldal, Munkáim, Rólam, Kapcsolat): az Automatizálás és a Saját használatra a Munkáim,
 // a Technológiák a Rólam része, ezért ott is a szülő pont marad kiemelve.
 import { expect, test } from "@playwright/test";
 
@@ -12,6 +12,7 @@ test("a pirula menüben csak a négy fő pont van", async ({ page }) => {
 for (const { section, item } of [
   { section: "#automatizalas", item: "Munkáim" },
   { section: "#munkak", item: "Munkáim" },
+  { section: "#sajat", item: "Munkáim" },
   { section: "#rolam", item: "Rólam" },
   { section: "#stack", item: "Rólam" },
   { section: "#kapcsolat", item: "Kapcsolat" },

@@ -86,7 +86,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
   const sending = status.kind === "sending";
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="rounded-[14px] border border-line bg-band p-6 sm:p-8" noValidate={false}>
+    <form ref={formRef} onSubmit={handleSubmit} className="rounded-[14px] bg-band p-6 sm:p-8" noValidate={false}>
       <div className="mb-5">
         <Select
           label={f.topic}

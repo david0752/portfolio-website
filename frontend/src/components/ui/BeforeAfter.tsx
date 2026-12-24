@@ -27,7 +27,7 @@ const VIEWS: Record<ComparisonView, { width: number; height: number; frame: stri
 };
 
 // Előtte / utána címke a keret alsó sarkaiban (fent a képernyőképek menüsora van, azt ne takarja).
-const label = "always-dark pointer-events-none absolute bottom-3 rounded-full bg-page/85 px-2.5 py-1 font-mono text-xs text-ink";
+const label = "always-dark pointer-events-none absolute bottom-3 rounded-full bg-page/85 px-2.5 py-1 text-sm text-ink";
 
 export function BeforeAfter({ comparison, lang }: Props) {
   const t = messages(lang).work;
@@ -102,7 +102,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
           <div
             role="tablist"
             aria-label={t.comparePages}
-            className="grid w-full grid-cols-3 gap-0.5 rounded-[18px] border border-line p-0.5 font-mono text-xs sm:flex sm:w-auto sm:rounded-full"
+            className="grid w-full grid-cols-3 gap-0.5 rounded-[18px] border border-line p-0.5 text-sm sm:flex sm:w-auto sm:rounded-full"
           >
             {pages.map((item, index) => (
               <button
@@ -130,7 +130,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
           </div>
         )}
         <div className="flex flex-1 items-center justify-between gap-4 sm:flex-none">
-          <div role="group" aria-label={t.compareView} className="flex rounded-full border border-line p-0.5 font-mono text-xs">
+          <div role="group" aria-label={t.compareView} className="flex rounded-full border border-line p-0.5 text-sm">
             {(["desktop", "mobile"] as const).map((item) => (
               <button
                 key={item}
@@ -145,7 +145,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
               </button>
             ))}
           </div>
-          <p className="font-mono text-xs text-muted">{t.compareHint}</p>
+          <p className="text-sm text-muted">{t.compareHint}</p>
         </div>
       </div>
 

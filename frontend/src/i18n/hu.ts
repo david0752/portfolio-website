@@ -35,7 +35,6 @@ export const hu = {
   },
   // Kezdőlap „Automatizálás” szekciója (sections/Automatizalas.tsx), a Munkáim előtt: amit a fejlesztő a legjobban szeret.
   automation: {
-    eyebrow: "automatizálás",
     title: "Amit minden héten kézzel csinálsz, azt rábízhatod a gépre.",
     lead: "Megkeresem a munkádban az ismétlődő lépéseket, és olyan rendszert építek, amely elvégzi őket helyetted.",
     // Kipróbálható hét (ui/WeekPlanner.tsx): a csúszka felirata, állapota, és naponként a kézi feladat meg az, ami helyette történik.
@@ -88,7 +87,6 @@ export const hu = {
     cta: "Írd meg, mit automatizálnál",
   },
   work: {
-    eyebrow: "munkáim",
     title: "Projektjeim",
     lead: "Ügyfeleknek épített weboldalak és webes rendszerek.",
     caseStudySoon: "Részletek hamarosan",
@@ -99,15 +97,15 @@ export const hu = {
     features: "Funkciók",
     // Projektoldal (views/CaseStudy.tsx)
     allWork: "Összes munka",
-    highlights: "kiemelt funkciók",
-    decisions: "technikai döntések",
-    stack: "stack",
+    highlights: "Kiemelt funkciók",
+    decisions: "Technikai döntések",
+    stack: "Technológiák",
     live: "Élő oldal",
     source: "Forráskód",
     next: "Következő projekt",
     discuss: "Beszéljük meg a projekted",
     // Előtte / utána csúszka egy felújított oldal projektoldalán (ui/BeforeAfter.tsx).
-    compare: "előtte és utána",
+    compare: "Előtte és utána",
     compareView: "Nézet",
     comparePages: "Oldal",
     compareHint: "Húzd a csúszkát",
@@ -123,8 +121,8 @@ export const hu = {
     archive: "A régi oldal teljes archív másolata",
     // A szekció címe melletti link a „Minden projektem” oldalra; csak akkor látszik, ha nem fér ki minden (darabszámmal).
     allLink: "Minden munkám",
-    // Projektoldal galériája (ui/Gallery.tsx): a blokk címe, a két csoport (az admin mindig elöl) és a nagyító ablak gombjai.
-    screenshots: "képernyőképek",
+    // Projektoldal galériája (ui/Gallery.tsx): a blokk címe, a két csoport (az admin mindig elöl; csoportcím csak akkor van, ha mindkettő van) és a nagyító ablak gombjai.
+    screenshots: "Képernyőképek",
     shotsAdmin: "Admin felület",
     shotsSite: "Nyilvános oldal",
     shotClose: "Bezárás",
@@ -133,13 +131,20 @@ export const hu = {
     zoomIn: "Nagyítás",
     zoomOut: "Kicsinyítés",
   },
+  // Kezdőlap „Saját használatra” szekciója (sections/SajatProgramok.tsx) és ugyanez a csoport a Minden projektem oldalon.
+  own: {
+    title: "Saját használatra",
+    lead: "Programok, amelyeket magamnak írtam, hogy kevesebb legyen a kézi munka.",
+    allLink: "Minden saját program",
+    featuresTitle: "Mit tud?",
+  },
   // „Minden projektem” oldal (/munkak/, views/MindenProjekt.tsx).
   projects: {
     title: "Minden projektem",
-    lead: "Az ügyfeleknek készült weboldalaim és webes rendszereim egy helyen.",
+    clients: "Ügyfeleknek",
+    lead: "Az ügyfeleknek készült weboldalaim és rendszereim, utána a programok, amelyeket magamnak írtam.",
   },
   about: {
-    eyebrow: "rólam",
     // A szekció címe a fejlesztő fő mondata (a bemutatkozásából), nagy méretben.
     title: "Bonyolult adminisztrációból pár kattintás.",
     // A bemutatkozás bekezdései (a fejlesztő saját szavaiból; a cím mondata itt nem ismétlődik).
@@ -184,7 +189,6 @@ export const hu = {
     ],
   },
   stack: {
-    eyebrow: "stack",
     title: "Amivel dolgozom",
     groups: {
       languages: "Nyelvek",
@@ -196,7 +200,6 @@ export const hu = {
     },
   },
   contact: {
-    eyebrow: "kapcsolat",
     title: "Van egy projekted?",
     lead: "Írd meg röviden, miben segíthetek. Általában egy-két munkanapon belül válaszolok.",
     emailLabel: "E-mail",
@@ -235,7 +238,6 @@ export const hu = {
     privacy: "Adatvédelem",
   },
   notFound: {
-    code: "404",
     title: "Ez az oldal nem található",
     lead: "Lehet, hogy elírás van a címben, vagy az oldal már nem létezik.",
     back: "Vissza a kezdőlapra",
@@ -244,7 +246,7 @@ export const hu = {
   descriptions: {
     home: "Szántó Dávid szoftverfejlesztő: weboldalak és webes rendszerek a tervtől az élesítésig, React és Node.js alapon, könnyen kezelhető adminfelülettel.",
     privacy: "Hogyan kezelem a kapcsolati űrlapon megadott adatokat.",
-    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és webes rendszerek, képernyőképekkel és technikai döntésekkel.",
+    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és saját használatú programok, képernyőképekkel és technikai döntésekkel.",
   },
   pageTitles: {
     // Legfeljebb kb. 60 karakter, különben a Google levágja.

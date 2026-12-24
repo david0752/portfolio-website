@@ -1,5 +1,5 @@
 /**
- * A kezdőlap Munkáim szekciójában legfeljebb HOME_LIMIT projekt látszik; a többi a „Minden projektem” oldalon
+ * A kezdőlap Munkáim és Saját használatra szekciójában külön-külön legfeljebb HOME_LIMIT projekt látszik; a többi a „Minden projektem” oldalon
  * (/munkak/). Ha több projekt van, a fejlesztő a projekt featured jelölésével választja ki, melyik kerüljön a
  * kezdőlapra; ha kevesebbet jelölt meg, a lista sorrendjében töltődik fel. Több jelölés, mint a limit: a build
  * hibával megáll, hogy ne kerülhessen ki téves állapot.

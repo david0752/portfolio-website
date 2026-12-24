@@ -31,6 +31,7 @@ import {
   siRust,
   siSqlite,
   siTailwindcss,
+  siTauri,
   siTypescript,
   siVite,
   siVitest,
@@ -55,6 +56,7 @@ const BRAND: Record<string, SimpleIcon> = {
   Docker: siDocker,
   MySQL: siMysql,
   SQLite: siSqlite,
+  Tauri: siTauri,
   "Linux VPS": siLinux,
   nginx: siNginx,
   Cloudflare: siCloudflare,
@@ -87,7 +89,7 @@ export function TechChip({ name }: { name: string }) {
   const line = LINE[name];
 
   return (
-    <li className="inline-flex items-center gap-2.5 rounded-lg border border-line bg-card px-3 py-2 text-[0.9375rem] text-ink transition-colors duration-200 lg:hover:border-accent/60">
+    <li className="inline-flex items-center gap-2.5 rounded-lg bg-card-hi px-3 py-2 text-[0.9375rem] text-ink">
       {brand && (
         <svg className={`tech-logo ${iconClass}`} viewBox="0 0 24 24" style={logoColors(brand.hex)} aria-hidden="true">
           <path d={brand.path} />

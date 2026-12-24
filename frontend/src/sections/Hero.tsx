@@ -1,5 +1,5 @@
 /**
- * Kezdőlap nyitóblokkja: szerep, főcím, bemutatkozó mondat, „elérhető” pötty, két gomb; mellette (tableten
+ * Kezdőlap nyitóblokkja: főcím, bemutatkozó mondat, „elérhető” pötty, két gomb; mellette (tableten
  * alatta, telefonon sehol) a kódablak a fejlesztő adataival (ui/CodeWindow.tsx).
  * A főcím első sora kék (accent, ragyogás nélkül) szó, amely nagy képernyőn három szó között váltakozik gépelős (konzol)
  * animációval, villogó kurzorral (data-typewriter, scripts/typewriter.ts). A HTML-ben az első szó áll,
@@ -28,16 +28,9 @@ export function Hero({ lang }: { lang: Lang }) {
 
       <div className="relative mx-auto grid w-full max-w-280 items-center gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:gap-10 lg:pb-28 xl:px-0">
         <div className="lg:col-span-7">
-          <p className="font-mono text-sm text-muted">
-            <span aria-hidden="true" className="text-accent">
-              {"// "}
-            </span>
-            {t.hero.role}
-          </p>
-
           <h1
             aria-label={`${words.join(", ")} – ${t.hero.titleRest}`}
-            className="mt-6 text-[clamp(2.5rem,3vw+1rem,3.75rem)] leading-[1.08] font-semibold tracking-[-0.03em]"
+            className="text-[clamp(2.5rem,3vw+1rem,3.75rem)] leading-[1.08] font-semibold tracking-[-0.03em]"
           >
             <span className="block text-accent lg:whitespace-nowrap">
               <span data-typewriter={JSON.stringify(words)}>{words[0]}</span>

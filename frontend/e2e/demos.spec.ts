@@ -4,7 +4,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { hydrate } from "./helpers.ts";
 
-const height = (page: Page, selector: string) => page.locator(selector).first().evaluate((element) => element.getBoundingClientRect().height);
+// Tizedre kerekítve: a böngésző ugyanarra a dobozra 380.5 és 380.49997 px-et is visszaad.
+const height = (page: Page, selector: string) =>
+  page.locator(selector).first().evaluate((element) => Math.round(element.getBoundingClientRect().height * 10) / 10);
 
 test("a csúszka napról napra átveszi a kézi munkát, ugrás nélkül", async ({ page }) => {
   await page.goto("/");
@@ -35,7 +37,7 @@ for (const path of ["/", "/en/"]) {
     await hydrate(page, "WeekPlanner", "#week-slider");
     const slider = page.locator("#week-slider");
     await slider.press("Home");
-    const offset = () => page.evaluate(() => document.querySelector("#week-slider")!.getBoundingClientRect().top - document.querySelector("#automatizalas")!.getBoundingClientRect().top);
+    const offset = () => page.evaluate(() => Math.round((document.querySelector("#week-slider")!.getBoundingClientRect().top - document.querySelector("#automatizalas")!.getBoundingClientRect().top) * 10) / 10);
     const start = await offset();
     for (let day = 1; day <= 5; day++) {
       await slider.press("ArrowRight");

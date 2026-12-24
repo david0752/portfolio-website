@@ -2,7 +2,7 @@
 // hossza, a galéria limitje és képei, az előtte / utána oldalpárok, a kiemelések limitje. Új projekt felvételekor ezek őrzik a szabályokat.
 import { describe, expect, it } from "vitest";
 
-import { COMPARISON_PAGE_LIMIT, projects, SCREENSHOT_LIMIT } from "../src/content/projects.ts";
+import { clientProjects, COMPARISON_PAGE_LIMIT, ownProjects, projects, SCREENSHOT_LIMIT } from "../src/content/projects.ts";
 import { OWNER } from "../src/content/site.ts";
 import { messages } from "../src/i18n/index.ts";
 import { HOME_LIMIT } from "../src/utils/featured.ts";
@@ -72,7 +72,13 @@ describe("projektek", () => {
     }
   });
 
-  it(`legfeljebb ${HOME_LIMIT} kiemelt projekt`, () => {
-    expect(projects.filter((project) => project.featured).length).toBeLessThanOrEqual(HOME_LIMIT);
+  it("a saját programok külön csoportban vannak, az ügyfélmunkák között nem szerepelnek", () => {
+    expect(ownProjects.map((project) => project.slug)).toContain("projektkoveto");
+    expect(clientProjects.some((project) => project.own)).toBe(false);
+    expect(clientProjects.length + ownProjects.length).toBe(projects.length);
+  });
+
+  it(`csoportonként legfeljebb ${HOME_LIMIT} kiemelt projekt`, () => {
+    for (const group of [clientProjects, ownProjects]) expect(group.filter((project) => project.featured).length).toBeLessThanOrEqual(HOME_LIMIT);
   });
 });
