@@ -27,7 +27,7 @@ describe("englishPath", () => {
     expect(englishPath("/")).toBe("/en/");
     expect(englishPath("/adatvedelem/")).toBe("/en/privacy/");
     expect(englishPath("/munkak/")).toBe("/en/work/");
-    expect(englishPath("/munkak/pollakfind/")).toBe("/en/work/pollakfind/");
+    expect(englishPath("/munkak/kunmadaras-drift/")).toBe("/en/work/kunmadaras-drift/");
     expect(englishPath("/en/")).toBeNull();
     expect(englishPath("/favicon.svg")).toBeNull();
   });
@@ -71,9 +71,9 @@ describe("biztonsági fejlécek", () => {
 
 describe("nyelvi átirányítás", () => {
   it("nem magyar böngészőt a magyar oldalról az angol párra küld, a lekérdezést megtartva", async () => {
-    const response = await visit("/munkak/pollakfind/?ref=x", { "Accept-Language": "en-US,en;q=0.9" });
+    const response = await visit("/munkak/kunmadaras-drift/?ref=x", { "Accept-Language": "en-US,en;q=0.9" });
     expect(response.status).toBe(302);
-    expect(response.headers.get("Location")).toBe("/en/work/pollakfind/?ref=x");
+    expect(response.headers.get("Location")).toBe("/en/work/kunmadaras-drift/?ref=x");
     expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
 

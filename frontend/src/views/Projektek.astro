@@ -1,7 +1,7 @@
 ---
 /**
  * „Minden projektem” oldal mindkét nyelvre (pages/munkak/index.astro és pages/en/work/index.astro adja a nyelvet).
- * Az összes projektet adja a MindenProjekt-nek, csoportokra bontva (rendes munka, iskolai), a Layout-ba téve.
+ * Az összes projektet adja a MindenProjekt-nek, a Layout-ba téve.
  */
 import Layout from "../layouts/Layout.astro";
 import { MindenProjekt } from "./MindenProjekt.tsx";
@@ -23,5 +23,5 @@ const jsonLd = projectsJsonLd(lang, Astro.site!, new URL(Astro.url.pathname, Ast
   alternates={{ hu: paths("hu").projects, en: paths("en").projects }}
   jsonLd={jsonLd}
 >
-  <MindenProjekt lang={lang} work={projects.filter((project) => !project.school)} school={projects.filter((project) => project.school)} />
+  <MindenProjekt lang={lang} projects={projects} />
 </Layout>

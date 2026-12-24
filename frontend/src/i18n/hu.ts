@@ -72,8 +72,6 @@ export const hu = {
     allWork: "Összes munka",
     highlights: "kiemelt funkciók",
     decisions: "technikai döntések",
-    // Iskolai csapatprojektnél a decisions oszlop címe: mit csináltam a csapatban.
-    myPart: "az én részem",
     stack: "stack",
     live: "Élő oldal",
     source: "Forráskód",
@@ -106,18 +104,10 @@ export const hu = {
     zoomIn: "Nagyítás",
     zoomOut: "Kicsinyítés",
   },
-  // Kezdőlap „Iskolai projektek” szekciója (sections/IskolaiProjektek.tsx).
-  school: {
-    eyebrow: "iskolai projektek",
-    title: "Iskolai projektek",
-    lead: "Csapatban készült projektek a szentesi Pollák Antal Technikumban.",
-    allLink: "Minden iskolai projekt",
-  },
-  // „Minden projektem” oldal (/munkak/, views/MindenProjekt.tsx): mindkét csoport, külön.
+  // „Minden projektem” oldal (/munkak/, views/MindenProjekt.tsx).
   projects: {
     title: "Minden projektem",
-    lead: "Az ügyfeleknek készült munkáim és a Pollákban, csapatban fejlesztett iskolai projektek egy helyen.",
-    workTitle: "Munkáim",
+    lead: "Az ügyfeleknek készült weboldalaim és webes rendszereim egy helyen.",
   },
   about: {
     eyebrow: "rólam",
@@ -125,14 +115,9 @@ export const hu = {
     title: "Bonyolult adminisztrációból pár kattintás.",
     // A bemutatkozás bekezdései (a fejlesztő saját szavaiból; a cím mondata itt nem ismétlődik).
     intro: [
-      "Szántó Dávid vagyok, Tiszasasról, végzős diák a szentesi Pollák Antal Technikumban. A fejlesztésben az automatizálás vonz a legjobban: olyan megoldásokat szeretek építeni, amelyek leegyszerűsítik mások munkáját.",
+      "Szántó Dávid vagyok, Tiszasasról. A fejlesztésben az automatizálás vonz a legjobban: olyan megoldásokat szeretek építeni, amelyek leegyszerűsítik mások munkáját.",
       "Motivál a problémák megoldása, és nyitottan, kíváncsian fordulok az új lehetőségek felé.",
     ],
-    // A bemutatkozás melletti számok felirata (a darabszám a projektlistából jön); egyes és többes szám.
-    facts: {
-      client: { one: "ügyfélprojekt", other: "ügyfélprojekt" },
-      school: { one: "iskolai csapatprojekt", other: "iskolai csapatprojekt" },
-    },
     valuesTitle: "Amire figyelek",
     // A sorrend egyezik a Rolam.tsx ikonjaival (kód, pajzs, kijelzők).
     values: [
@@ -140,12 +125,6 @@ export const hu = {
       { title: "Biztonság", text: "Vigyáz a látogatók adataira, felesleges követés nélkül." },
       { title: "Minden képernyőn", text: "Telefonon ugyanolyan jól működik, mint laptopon." },
     ],
-  },
-  experience: {
-    eyebrow: "tapasztalat",
-    title: "Tanulás és munka",
-    lead: "Tanulmányaim és munkáim, a legfrissebbel kezdve.",
-    present: "jelenleg",
   },
   stack: {
     eyebrow: "stack",
@@ -207,7 +186,7 @@ export const hu = {
   descriptions: {
     home: "Szántó Dávid szoftverfejlesztő: weboldalak és webes rendszerek a tervtől az élesítésig, React és Node.js alapon, könnyen kezelhető adminfelülettel.",
     privacy: "Hogyan kezelem a kapcsolati űrlapon megadott adatokat.",
-    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és webes rendszerek, valamint iskolai csapatprojektek.",
+    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és webes rendszerek, a tervtől az élesítésig.",
   },
   pageTitles: {
     // Legfeljebb kb. 60 karakter, különben a Google levágja.

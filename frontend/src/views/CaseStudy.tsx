@@ -41,10 +41,8 @@ function Label({ children }: { children: string }) {
 export function CaseStudy({ project, lang, next, children, gallery }: Props) {
   const t = messages(lang);
   const home = paths(lang).home;
-  // Az iskolai és a rendes munkák külön listák: a vissza link a projekt saját szekciójába visz a kezdőlapon.
-  const list = project.school
-    ? { href: `${home}#iskolai`, label: t.school.title }
-    : { href: `${home}#munkak`, label: t.work.allWork };
+  // A vissza link a kezdőlap Munkáim szekciójába visz.
+  const list = { href: `${home}#munkak`, label: t.work.allWork };
 
   // Szerep · év, cím és alcím: mindkét elrendezés teteje.
   const title = (
@@ -136,7 +134,7 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
           </ul>
         </section>
         <section data-reveal style={{ "--i": 1 } as CSSProperties}>
-          <Label>{project.school ? t.work.myPart : t.work.decisions}</Label>
+          <Label>{t.work.decisions}</Label>
           <ul className="mt-5 space-y-4 md:mt-6 md:space-y-5">
             {project.decisions[lang].map((item) => (
               <li key={item} className="border-l-2 border-line pl-4 text-[0.9375rem] leading-relaxed md:text-[1.0625rem]">

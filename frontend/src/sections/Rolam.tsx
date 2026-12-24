@@ -1,21 +1,12 @@
 /**
- * Kezdőlap „Rólam” blokkja: bal oldalt a cím (a fejlesztő fő mondata), a bemutatkozás és alatta két szám
- * (ügyfélprojektek és iskolai csapatprojektek, külön, a projektlistából számolva), mindkettő link a szekciójába.
- * Jobbra kisebb sorokban az „Amire figyelek” három elve ikonnal (a fejlesztő ezt a korábbi, tömör változatot
- * kérte vissza a nagy, teljes szélességű sorok helyett). Telefonon egymás alatt.
+ * Kezdőlap „Rólam” blokkja: bal oldalt a cím (a fejlesztő fő mondata) és a bemutatkozás, jobbra kisebb sorokban az
+ * „Amire figyelek” három elve ikonnal. Telefonon egymás alatt.
  */
 
 import type { CSSProperties, ReactNode } from "react";
 
 import { SectionHeading } from "../components/ui/SectionHeading.tsx";
 import { messages, type Lang } from "../i18n/index.ts";
-
-interface Props {
-  lang: Lang;
-  // A Munkáim és az Iskolai projektek darabszáma (views/Kezdolap.astro adja).
-  clientCount: number;
-  schoolCount: number;
-}
 
 // Az elvek ikonjai a values sorrendjében (kód, pajzs, kijelzők).
 const ICONS: ReactNode[] = [
@@ -28,12 +19,8 @@ const ICONS: ReactNode[] = [
   </g>,
 ];
 
-export function Rolam({ lang, clientCount, schoolCount }: Props) {
+export function Rolam({ lang }: { lang: Lang }) {
   const t = messages(lang);
-  const facts = [
-    { count: clientCount, label: t.about.facts.client, href: "#munkak" },
-    { count: schoolCount, label: t.about.facts.school, href: "#iskolai" },
-  ];
 
   return (
     <section id="rolam" className="border-t border-line bg-deep-navy">
@@ -45,23 +32,6 @@ export function Rolam({ lang, clientCount, schoolCount }: Props) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-
-          <ul className="mt-8 grid max-w-md grid-cols-2 gap-6">
-            {facts.map((fact, index) => (
-              <li key={fact.href} data-reveal style={{ "--i": index + 1 } as CSSProperties}>
-                <a href={fact.href} className="group block h-full rounded-[14px] bg-midnight/60 p-5 transition-colors lg:hover:bg-midnight">
-                  {/* A szám legfeljebb akkora, mint a szekciócím (H2), hogy ne nőjön fölé. */}
-                  <span className="block text-[clamp(1.75rem,2vw+1rem,2.5rem)] leading-none font-semibold tracking-[-0.02em] text-ice-white">{fact.count}</span>
-                  <span className="mt-3 flex items-baseline justify-between gap-2 text-[0.9375rem] leading-snug text-mist">
-                    {fact.count === 1 ? fact.label.one : fact.label.other}
-                    <span aria-hidden="true" className="text-signal-blue transition-transform lg:group-hover:translate-x-1">
-                      →
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="lg:col-span-5">

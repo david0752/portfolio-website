@@ -3,7 +3,7 @@
  * Nagy képernyőn (és ha nem kértek csökkentett mozgást) a blokk görgetés közben megáll a képernyőn, és a függőleges
  * görgetés a sávot csúsztatja oldalra (data-hscroll, scripts/hscroll.ts + .hscroll szabályok az index.css-ben).
  * Csökkentett mozgásnál a sáv sima, oldalra görgethető sor; telefonon és tableten a kártyák egymás alatt állnak.
- * A projektlistát a views/Kezdolap.astro adja át (legfeljebb 4, utils/featured.ts); ha a csoportban több van (total),
+ * A projektlistát a views/Kezdolap.astro adja át (legfeljebb 4, utils/featured.ts); ha több van (total),
  * a cím mellett link vezet a Minden projektem oldalra.
  */
 

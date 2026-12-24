@@ -1,19 +1,17 @@
 ---
 /**
  * Kezdőlap mindkét nyelvre (pages/index.astro és pages/en/index.astro adja a nyelvet):
- * Hero, Automatizálás, Munkák, Iskolai projektek, Rólam, Tapasztalat, Stack, Kapcsolat. Csak a kapcsolati űrlap React-sziget,
+ * Hero, Automatizálás, Munkák, Rólam, Stack, Kapcsolat. Csak a kapcsolati űrlap React-sziget,
  * és az is csak akkor töltődik be, amikor a látogató odagörget (client:visible).
  * Itt készül a kezdőlap strukturált adata is (JSON-LD: személy, weboldal, profilok).
  */
 import Layout from "../layouts/Layout.astro";
 import { Automatizalas } from "../sections/Automatizalas.tsx";
 import { Hero } from "../sections/Hero.tsx";
-import { IskolaiProjektek } from "../sections/IskolaiProjektek.tsx";
 import { Kapcsolat } from "../sections/Kapcsolat.tsx";
 import { Munkak } from "../sections/Munkak.tsx";
 import { Rolam } from "../sections/Rolam.tsx";
 import { Stack } from "../sections/Stack.tsx";
-import { Tapasztalat } from "../sections/Tapasztalat.tsx";
 import { ContactForm } from "../components/ui/ContactForm.tsx";
 import { allProjects } from "../content/projects.ts";
 import { pickForHome } from "../utils/featured.ts";
@@ -24,11 +22,8 @@ const { lang } = Astro.props as { lang: Lang };
 const t = messages(lang);
 const site = Astro.site!;
 
-// Élesben csak a valódi projektek, fejlesztői módban a példakártyák is (allProjects). Az iskolai csapatprojektek
-// (school: true) külön szekcióba kerülnek.
+// Élesben csak a valódi projektek, fejlesztői módban a példakártyák is (allProjects).
 const projects = await allProjects();
-const workProjects = projects.filter((project) => !project.school);
-const schoolProjects = projects.filter((project) => project.school);
 const jsonLd = profileJsonLd(lang, site, new URL(Astro.url.pathname, site).href, t.hero.role, t.descriptions.home);
 ---
 
@@ -41,10 +36,8 @@ const jsonLd = profileJsonLd(lang, site, new URL(Astro.url.pathname, site).href,
 >
   <Hero lang={lang} />
   <Automatizalas lang={lang} />
-  <Munkak lang={lang} projects={pickForHome(workProjects)} total={workProjects.length} />
-  <IskolaiProjektek lang={lang} projects={pickForHome(schoolProjects)} total={schoolProjects.length} />
-  <Rolam lang={lang} clientCount={workProjects.length} schoolCount={schoolProjects.length} />
-  <Tapasztalat lang={lang} />
+  <Munkak lang={lang} projects={pickForHome(projects)} total={projects.length} />
+  <Rolam lang={lang} />
   <Stack lang={lang} />
   <Kapcsolat lang={lang}>
     <ContactForm client:visible lang={lang} />

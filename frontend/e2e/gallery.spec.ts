@@ -1,5 +1,5 @@
 // A projektoldal képgalériája (ui/Gallery.tsx): az admin képek mindig elöl, a nagyító ablak lapozása (a végeken
-// megáll), nagyítása, bezárása és a görgetészár; mindhárom projektoldalon és angolul is.
+// megáll), nagyítása, bezárása és a görgetészár; magyarul és angolul is.
 import { expect, test, type Page } from "@playwright/test";
 
 import { collectErrors, hydrate } from "./helpers.ts";
@@ -19,7 +19,6 @@ test.describe("galéria csoportjai", () => {
   // A csoportcímek sorrendje projektenként: az admin (ha van) mindig az első.
   const cases = [
     { path: KUNMADARAS, groups: ["Admin felület", "Nyilvános oldal"], count: 9, first: "Statisztika" },
-    { path: "/munkak/pollakfind/", groups: ["Nyilvános oldal"], count: 1, first: "Az útvonal 3D nézetben" },
     { path: "/en/work/kunmadaras-drift/", groups: ["Admin interface", "Public site"], count: 9, first: "Statistics" },
   ];
   for (const { path, groups, count, first } of cases) {
@@ -164,14 +163,6 @@ test.describe("nagyító ablak", () => {
       const shift = page.viewportSize()!.width >= 768 ? Math.abs(state[1].y - before[1].y) : Math.abs(middle(state[1]) - middle(before[1]));
       expect(shift, "a felirat helyben marad").toBeLessThan(1);
     }
-  });
-
-  test("egyetlen képnél egyik nyíl sem látszik", async ({ page }) => {
-    await openGallery(page, "/munkak/pollakfind/");
-    await thumbs(page).first().click();
-    await expect(counter(page)).toHaveText(/^1 \/ 1/);
-    await expect(lightbox(page).locator('button[aria-label="Előző kép"]')).toBeHidden();
-    await expect(lightbox(page).locator('button[aria-label="Következő kép"]')).toBeHidden();
   });
 
   test("a nagyítás kétszeres és görgethető, közben a nyíl nem lapoz", async ({ page }) => {

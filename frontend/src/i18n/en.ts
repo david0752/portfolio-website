@@ -62,7 +62,6 @@ export const en: Messages = {
     allWork: "All work",
     highlights: "highlights",
     decisions: "technical decisions",
-    myPart: "my part",
     stack: "stack",
     live: "Live site",
     source: "Source code",
@@ -91,40 +90,23 @@ export const en: Messages = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
   },
-  school: {
-    eyebrow: "school projects",
-    title: "School projects",
-    lead: "Team projects built at Pollák Antal Technical School in Szentes.",
-    allLink: "All school projects",
-  },
   projects: {
     title: "All my projects",
-    lead: "The work I built for clients and the team projects I developed at Pollák, in one place.",
-    workTitle: "My work",
+    lead: "The websites and web systems I built for clients, in one place.",
   },
   about: {
     eyebrow: "about",
     title: "From complex admin to a few clicks.",
     intro: [
-      "I'm Dávid Szántó from Tiszasas, a final-year student at Pollák Antal Technical School in Szentes. What draws me most in development is automation: I like building solutions that make other people's work simpler.",
+      "I'm Dávid Szántó from Tiszasas, Hungary. What draws me most in development is automation: I like building solutions that make other people's work simpler.",
       "Solving problems motivates me, and I approach new opportunities with an open, curious mind.",
     ],
-    facts: {
-      client: { one: "client project", other: "client projects" },
-      school: { one: "school team project", other: "school team projects" },
-    },
     valuesTitle: "What I focus on",
     values: [
       { title: "Clean code", text: "Tidy and clear, without needless complexity." },
       { title: "Security", text: "Takes care of visitors' data, without unnecessary tracking." },
       { title: "Every screen", text: "Works just as well on a phone as on a laptop." },
     ],
-  },
-  experience: {
-    eyebrow: "experience",
-    title: "Education and work",
-    lead: "My studies and work, most recent first.",
-    present: "present",
   },
   stack: {
     eyebrow: "stack",
@@ -183,7 +165,7 @@ export const en: Messages = {
   descriptions: {
     home: "Dávid Szántó, software developer: websites and web systems from plan to launch, built with React and Node.js, with an admin anyone can use.",
     privacy: "How I handle the data you enter in the contact form.",
-    projects: "All projects by Dávid Szántó: websites and web systems built for clients, plus team projects from school.",
+    projects: "All projects by Dávid Szántó: websites and web systems built for clients, from first plan to launch.",
   },
   pageTitles: {
     home: "Dávid Szántó – Software developer | Websites and web systems",

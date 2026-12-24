@@ -72,9 +72,7 @@ describe("projektek", () => {
     }
   });
 
-  it(`csoportonként (ügyfél / iskolai) legfeljebb ${HOME_LIMIT} kiemelt projekt`, () => {
-    for (const school of [false, true]) {
-      expect(projects.filter((project) => Boolean(project.school) === school && project.featured).length).toBeLessThanOrEqual(HOME_LIMIT);
-    }
+  it(`legfeljebb ${HOME_LIMIT} kiemelt projekt`, () => {
+    expect(projects.filter((project) => project.featured).length).toBeLessThanOrEqual(HOME_LIMIT);
   });
 });
