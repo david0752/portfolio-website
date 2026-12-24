@@ -6,6 +6,7 @@
 
 import type { Lang } from "../i18n/index.ts";
 import type { Project } from "../types/project.ts";
+import { CONTACT_PHONE } from "../utils/contact.ts";
 
 export const OWNER = {
   name: { hu: "Szántó Dávid", en: "Dávid Szántó" } satisfies Record<Lang, string>,
@@ -23,10 +24,10 @@ export const PROFILES = [
 // A Stack blokk csoportjai; a strukturált adat „knowsAbout” mezője is ebből készül.
 // Csak olyan technológia szerepelhet itt, amit a fejlesztő a saját projektjeiben tényleg használ.
 export const STACK = {
-  languages: ["TypeScript", "JavaScript", "Python", "HTML", "CSS"],
+  languages: ["TypeScript", "JavaScript", "Python", "Rust", "HTML", "CSS"],
   frontend: ["React", "Astro", "Tailwind CSS", "Vite"],
   backend: ["Node.js", "Express", "REST API"],
-  ops: ["PostgreSQL", "MySQL", "Linux VPS", "nginx", "Cloudflare"],
+  ops: ["PostgreSQL", "MySQL", "SQLite", "Docker", "Linux VPS", "nginx", "Cloudflare"],
   tools: ["Git", "GitHub", "Vitest"],
   ai: ["Claude", "ChatGPT"],
 } as const;
@@ -67,6 +68,7 @@ export function profileJsonLd(lang: Lang, site: URL, pageUrl: string, jobTitle: 
         url: site.href,
         jobTitle,
         description,
+        telephone: CONTACT_PHONE,
         address: { "@type": "PostalAddress", addressLocality: OWNER.locality, addressCountry: OWNER.countryCode },
         knowsAbout: ALL_TECH,
         knowsLanguage: ["hu", "en"],

@@ -5,10 +5,11 @@
  */
 import type { APIRoute } from "astro";
 
-import { projects } from "../content/projects.ts";
+import { clientProjects, ownProjects } from "../content/projects.ts";
 import { ALL_TECH, OWNER, PROFILES } from "../content/site.ts";
 import { messages, paths, type Lang } from "../i18n/index.ts";
-import { CONTACT_EMAIL } from "../utils/contact.ts";
+import type { Project } from "../types/project.ts";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "../utils/contact.ts";
 
 const LABELS = {
   hu: { heading: "Magyarul", where: "Hely", stack: "Technológiák", work: "Munkák", contact: "Kapcsolat", form: "Kapcsolati űrlap", privacy: "Adatvédelem" },
@@ -19,6 +20,10 @@ function section(lang: Lang, site: URL | undefined): string {
   const t = messages(lang);
   const labels = LABELS[lang];
   const url = (path: string) => new URL(path, site).href;
+  const entry = (project: Project) => {
+    const name = project.hasCaseStudy ? `[${project.title}](${url(paths(lang).project(project.slug))})` : project.title;
+    return `- ${name} (${project.year}, ${project.type[lang]}): ${project.summary[lang]}`;
+  };
 
   return [
     `## ${labels.heading}`,
@@ -30,14 +35,16 @@ function section(lang: Lang, site: URL | undefined): string {
     "",
     `### ${labels.work}`,
     "",
-    ...projects.map((project) => {
-      const name = project.hasCaseStudy ? `[${project.title}](${url(paths(lang).project(project.slug))})` : project.title;
-      return `- ${name} (${project.year}, ${project.type[lang]}): ${project.summary[lang]}`;
-    }),
+    ...clientProjects.map(entry),
+    "",
+    `### ${t.own.title}`,
+    "",
+    ...ownProjects.map(entry),
     "",
     `### ${labels.contact}`,
     "",
     `- E-mail: ${CONTACT_EMAIL}`,
+    `- ${t.contact.phoneLabel}: ${CONTACT_PHONE}`,
     `- [${labels.form}](${url(paths(lang).home)}#kapcsolat)`,
     ...PROFILES.map((profile) => `- [${profile.label}](${profile.url})`),
     `- [${labels.privacy}](${url(paths(lang).privacy)})`,

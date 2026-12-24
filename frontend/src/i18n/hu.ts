@@ -12,6 +12,10 @@ export const hu = {
     openMenu: "Menü megnyitása",
     closeMenu: "Menü bezárása",
     language: "Nyelv",
+    theme: "Világos vagy sötét téma",
+    // A témagomb képernyőolvasónak: mire vált.
+    toLight: "Váltás világos témára",
+    toDark: "Váltás sötét témára",
     home: "Főoldal",
     // Jobb alsó „vissza a tetejére” gomb (Navbar.tsx).
     backToTop: "Vissza az oldal tetejére",
@@ -31,35 +35,58 @@ export const hu = {
   },
   // Kezdőlap „Automatizálás” szekciója (sections/Automatizalas.tsx), a Munkáim előtt: amit a fejlesztő a legjobban szeret.
   automation: {
-    eyebrow: "automatizálás",
     title: "Amit minden héten kézzel csinálsz, azt rábízhatod a gépre.",
     lead: "Megkeresem a munkádban az ismétlődő lépéseket, és olyan rendszert építek, amely elvégzi őket helyetted.",
-    benefitsTitle: "Mit nyersz vele",
-    // A sorrend egyezik az Automatizalas.tsx BENEFIT_ICONS-ával (óra, pipa, villám).
-    benefits: [
-      { title: "Több szabad idő", text: "A rutinfeladatokat a rendszer végzi, te arra figyelsz, ami tényleg rád tartozik." },
-      { title: "Kevesebb hiba", text: "Nincs elgépelt adat, elfelejtett válasz vagy kimaradt lépés." },
-      { title: "Azonnali válasz", text: "Az ügyfeled akkor is rögtön választ kap, amikor te éppen nem érsz rá." },
-    ],
-    examplesTitle: "Amit automatizálni lehet",
-    // A példakártyák két sorának címkéje (mi van most, és mi lesz belőle).
-    before: "eddig",
-    after: "automatizálva",
+    // Kipróbálható hét (ui/WeekPlanner.tsx): a csúszka felirata, állapota, és naponként a kézi feladat meg az, ami helyette történik.
+    weekLabel: "Húzd végig a héten",
+    weekStatus: (days: number, all: number) => (days === 0 ? "Most minden kézzel megy" : days === all ? "Az egész hét magától megy" : `${days} nap már magától megy`),
     // Az „e‑mail” nem törő kötőjellel (U+2011), hogy a sor ne a kötőjelnél törjön.
-    // A sorrend egyezik az Automatizalas.tsx EXAMPLE_ICONS-ával (naptár, levél, adatbázis, dokumentum, grafikon, lánc).
-    examples: [
-      { title: "Foglalás és jelentkezés", before: "Időpontok egyeztetése telefonon és e‑mailben", after: "Online foglalás, automatikus visszaigazolással és emlékeztetővel" },
-      { title: "Ügyfélpostázás", before: "Ugyanazt a választ írod meg újra és újra", after: "Sablonból készülő levelek, mindig a megfelelő pillanatban" },
-      { title: "Adatrögzítés", before: "Űrlapok, rendelések kimásolása táblázatba", after: "Az adat magától a helyére kerül, elírás nélkül" },
-      { title: "Ajánlatok és dokumentumok", before: "Ajánlatok, igazolások összeállítása egyenként", after: "Kész PDF egy kattintással, a meglévő adatokból" },
-      { title: "Kimutatások", before: "Heti összesítő, kézzel összeadva", after: "Kész riport a postafiókodban minden hétfő reggel" },
-      { title: "Rendszerek összekötése", before: "Ugyanaz az adat több helyen, mindenhol külön frissítve", after: "Egy helyen módosítod, mindenhol frissül" },
+    week: [
+      {
+        name: "Hétfő",
+        gain: "Több szabad idő",
+        tasks: [
+          { byHand: "Heti összesítő, kézzel összeadva", automated: "Kész riport a postafiókodban reggelre" },
+          { byHand: "Időpontok egyeztetése telefonon", automated: "Online foglalás, emlékeztetővel" },
+        ],
+      },
+      {
+        name: "Kedd",
+        gain: "Kevesebb hiba",
+        tasks: [
+          { byHand: "Rendelések kimásolása táblázatba", automated: "Az adat magától a helyére kerül" },
+          { byHand: "Ugyanaz a válasz, megint", automated: "Sablonból készülő levelek" },
+        ],
+      },
+      {
+        name: "Szerda",
+        gain: "Azonnali válasz",
+        tasks: [
+          { byHand: "Ajánlatok összeállítása egyenként", automated: "Kész PDF egy kattintással" },
+          { byHand: "Időpontok egyeztetése e‑mailben", automated: "Automatikus visszaigazolás" },
+        ],
+      },
+      {
+        name: "Csütörtök",
+        gain: "Több szabad idő",
+        tasks: [
+          { byHand: "Ugyanaz az adat több helyen, külön frissítve", automated: "Egy helyen módosítod, mindenhol frissül" },
+          { byHand: "Ugyanaz a válasz, megint", automated: "Sablonból készülő levelek" },
+        ],
+      },
+      {
+        name: "Péntek",
+        gain: "Kevesebb hiba",
+        tasks: [
+          { byHand: "Igazolások kiállítása egyenként", automated: "Kész PDF a meglévő adatokból" },
+          { byHand: "Űrlapok kimásolása táblázatba", automated: "Az adat magától a helyére kerül" },
+        ],
+      },
     ],
     ctaLead: "Van egy feladatod, amit legszívesebben letennél?",
     cta: "Írd meg, mit automatizálnál",
   },
   work: {
-    eyebrow: "munkáim",
     title: "Projektjeim",
     lead: "Ügyfeleknek épített weboldalak és webes rendszerek.",
     caseStudySoon: "Részletek hamarosan",
@@ -70,17 +97,15 @@ export const hu = {
     features: "Funkciók",
     // Projektoldal (views/CaseStudy.tsx)
     allWork: "Összes munka",
-    highlights: "kiemelt funkciók",
-    decisions: "technikai döntések",
-    // Iskolai csapatprojektnél a decisions oszlop címe: mit csináltam a csapatban.
-    myPart: "az én részem",
-    stack: "stack",
+    highlights: "Kiemelt funkciók",
+    decisions: "Technikai döntések",
+    stack: "Technológiák",
     live: "Élő oldal",
     source: "Forráskód",
     next: "Következő projekt",
     discuss: "Beszéljük meg a projekted",
     // Előtte / utána csúszka egy felújított oldal projektoldalán (ui/BeforeAfter.tsx).
-    compare: "előtte és utána",
+    compare: "Előtte és utána",
     compareView: "Nézet",
     comparePages: "Oldal",
     compareHint: "Húzd a csúszkát",
@@ -96,8 +121,8 @@ export const hu = {
     archive: "A régi oldal teljes archív másolata",
     // A szekció címe melletti link a „Minden projektem” oldalra; csak akkor látszik, ha nem fér ki minden (darabszámmal).
     allLink: "Minden munkám",
-    // Projektoldal galériája (ui/Gallery.tsx): a blokk címe, a két csoport (az admin mindig elöl) és a nagyító ablak gombjai.
-    screenshots: "képernyőképek",
+    // Projektoldal galériája (ui/Gallery.tsx): a blokk címe, a két csoport (az admin mindig elöl; csoportcím csak akkor van, ha mindkettő van) és a nagyító ablak gombjai.
+    screenshots: "Képernyőképek",
     shotsAdmin: "Admin felület",
     shotsSite: "Nyilvános oldal",
     shotClose: "Bezárás",
@@ -106,34 +131,56 @@ export const hu = {
     zoomIn: "Nagyítás",
     zoomOut: "Kicsinyítés",
   },
-  // Kezdőlap „Iskolai projektek” szekciója (sections/IskolaiProjektek.tsx).
-  school: {
-    eyebrow: "iskolai projektek",
-    title: "Iskolai projektek",
-    lead: "Csapatban készült projektek a szentesi Pollák Antal Technikumban.",
-    allLink: "Minden iskolai projekt",
+  // Kezdőlap „Saját használatra” szekciója (sections/SajatProgramok.tsx) és ugyanez a csoport a Minden projektem oldalon.
+  own: {
+    title: "Saját használatra",
+    lead: "Programok, amelyeket magamnak írtam, hogy kevesebb legyen a kézi munka.",
+    allLink: "Minden saját program",
+    featuresTitle: "Mit tud?",
   },
-  // „Minden projektem” oldal (/munkak/, views/MindenProjekt.tsx): mindkét csoport, külön.
+  // „Minden projektem” oldal (/munkak/, views/MindenProjekt.tsx).
   projects: {
     title: "Minden projektem",
-    lead: "Az ügyfeleknek készült munkáim és a Pollákban, csapatban fejlesztett iskolai projektek egy helyen.",
-    workTitle: "Munkáim",
+    clients: "Ügyfeleknek",
+    lead: "Az ügyfeleknek készült weboldalaim és rendszereim, utána a programok, amelyeket magamnak írtam.",
   },
   about: {
-    eyebrow: "rólam",
     // A szekció címe a fejlesztő fő mondata (a bemutatkozásából), nagy méretben.
     title: "Bonyolult adminisztrációból pár kattintás.",
     // A bemutatkozás bekezdései (a fejlesztő saját szavaiból; a cím mondata itt nem ismétlődik).
     intro: [
-      "Szántó Dávid vagyok, Tiszasasról, végzős diák a szentesi Pollák Antal Technikumban. A fejlesztésben az automatizálás vonz a legjobban: olyan megoldásokat szeretek építeni, amelyek leegyszerűsítik mások munkáját.",
+      "Szántó Dávid vagyok, Tiszasasról. A fejlesztésben az automatizálás vonz a legjobban: olyan megoldásokat szeretek építeni, amelyek leegyszerűsítik mások munkáját.",
       "Motivál a problémák megoldása, és nyitottan, kíváncsian fordulok az új lehetőségek felé.",
     ],
-    // A bemutatkozás melletti számok felirata (a darabszám a projektlistából jön); egyes és többes szám.
-    facts: {
-      client: { one: "ügyfélprojekt", other: "ügyfélprojekt" },
-      school: { one: "iskolai csapatprojekt", other: "iskolai csapatprojekt" },
+    // Egy jelentkezés tíz kézi lépése (Rolam.tsx), mellette ugyanez a kipróbálható mini adminban (ui/ApprovalDemo.tsx).
+    stepsTitle: "Egy jelentkezés kézzel: tíz lépés",
+    steps: [
+      "Megnyitod a levelet",
+      "Kimásolod a nevet",
+      "Kimásolod a telefonszámot",
+      "Beírod a táblázatba",
+      "Megszámolod, van-e még hely",
+      "Kikeresed a díjat",
+      "Megírod a választ",
+      "Bemásolod az utalási adatokat",
+      "Elküldöd",
+      "Feljegyzed, hogy elküldted",
+    ],
+    demo: {
+      title: "Ugyanez egy jó adminban: két kattintás",
+      applicant: "Gipsz Jakab jelentkezése",
+      places: (free: number, all: number) => `${free} szabad hely a ${all}-ből`,
+      details: "Név, telefonszám, kategória és díj a helyén, mert a jelentkező maga töltötte ki.",
+      accept: "Elfogadom",
+      reject: "Elutasítom",
+      again: "Újra",
+      result: {
+        waiting: "Megnyitod, eldöntöd, a többit a rendszer intézi.",
+        accepted: "Kész. A visszaigazolás az utalási adatokkal már el is ment, a létszám frissült.",
+        rejected: "Kész. A jelentkező levelet kapott a döntésről, a hely szabad maradt.",
+      },
+      note: "Mintaadatok. Próbáld ki a gombokat.",
     },
-    valuesTitle: "Amire figyelek",
     // A sorrend egyezik a Rolam.tsx ikonjaival (kód, pajzs, kijelzők).
     values: [
       { title: "Tiszta kód", text: "Rendezett, érthető, felesleges bonyolítás nélkül." },
@@ -141,14 +188,7 @@ export const hu = {
       { title: "Minden képernyőn", text: "Telefonon ugyanolyan jól működik, mint laptopon." },
     ],
   },
-  experience: {
-    eyebrow: "tapasztalat",
-    title: "Tanulás és munka",
-    lead: "Tanulmányaim és munkáim, a legfrissebbel kezdve.",
-    present: "jelenleg",
-  },
   stack: {
-    eyebrow: "stack",
     title: "Amivel dolgozom",
     groups: {
       languages: "Nyelvek",
@@ -160,10 +200,10 @@ export const hu = {
     },
   },
   contact: {
-    eyebrow: "kapcsolat",
     title: "Van egy projekted?",
     lead: "Írd meg röviden, miben segíthetek. Általában egy-két munkanapon belül válaszolok.",
     emailLabel: "E-mail",
+    phoneLabel: "Telefon",
     // Másolás gomb a cím mellett (scripts/copy.ts).
     copy: "Másolás",
     copied: "Másolva",
@@ -198,7 +238,6 @@ export const hu = {
     privacy: "Adatvédelem",
   },
   notFound: {
-    code: "404",
     title: "Ez az oldal nem található",
     lead: "Lehet, hogy elírás van a címben, vagy az oldal már nem létezik.",
     back: "Vissza a kezdőlapra",
@@ -207,7 +246,7 @@ export const hu = {
   descriptions: {
     home: "Szántó Dávid szoftverfejlesztő: weboldalak és webes rendszerek a tervtől az élesítésig, React és Node.js alapon, könnyen kezelhető adminfelülettel.",
     privacy: "Hogyan kezelem a kapcsolati űrlapon megadott adatokat.",
-    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és webes rendszerek, valamint iskolai csapatprojektek.",
+    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és saját használatú programok, képernyőképekkel és technikai döntésekkel.",
   },
   pageTitles: {
     // Legfeljebb kb. 60 karakter, különben a Google levágja.

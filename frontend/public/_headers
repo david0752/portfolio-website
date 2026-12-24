@@ -1,11 +1,12 @@
 # Biztonsági fejlécek minden oldalra (a Cloudflare statikus kiszolgálása olvassa, wrangler.jsonc assets).
-# A Workeren átmenő magyar oldalakra ezeket nem teszi rá, ott a backend SecurityHeaders.middleware.ts adja: a két lista egyezzen.
+# A Workeren átmenő válaszokra (magyar oldalak, átirányítás, /api) ezeket nem teszi rá, ott a backend SecurityHeaders.middleware.ts adja: a két lista egyezzen.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
 
 # A buildelt fájlok neve tartalom szerint változik, ezért sokáig gyorsítótárazhatók.
 /_astro/*

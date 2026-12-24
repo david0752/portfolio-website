@@ -1,5 +1,5 @@
 // A projektoldal képgalériája (ui/Gallery.tsx): az admin képek mindig elöl, a nagyító ablak lapozása (a végeken
-// megáll), nagyítása, bezárása és a görgetészár; mindhárom projektoldalon és angolul is.
+// megáll), nagyítása, bezárása és a görgetészár; magyarul és angolul is.
 import { expect, test, type Page } from "@playwright/test";
 
 import { collectErrors, hydrate } from "./helpers.ts";
@@ -9,6 +9,7 @@ const KUNMADARAS = "/munkak/kunmadaras-drift/";
 const thumbs = (page: Page) => page.locator('button[aria-haspopup="dialog"]');
 const lightbox = (page: Page) => page.locator("dialog.lightbox");
 const counter = (page: Page) => lightbox(page).locator("p").first();
+const groupLabel = (page: Page) => lightbox(page).locator("p").nth(1);
 
 async function openGallery(page: Page, path: string) {
   await page.goto(path);
@@ -19,11 +20,12 @@ test.describe("galéria csoportjai", () => {
   // A csoportcímek sorrendje projektenként: az admin (ha van) mindig az első.
   const cases = [
     { path: KUNMADARAS, groups: ["Admin felület", "Nyilvános oldal"], count: 9, first: "Statisztika" },
-    { path: "/munkak/pollakfind/", groups: ["Nyilvános oldal"], count: 1, first: "Az útvonal 3D nézetben" },
     { path: "/en/work/kunmadaras-drift/", groups: ["Admin interface", "Public site"], count: 9, first: "Statistics" },
+    // Egy program képei egyetlen csoportot alkotnak, ezért nincs csoportcím.
+    { path: "/munkak/projektkoveto/", groups: [], count: 8, first: "Teendők" },
   ];
   for (const { path, groups, count, first } of cases) {
-    test(`${path}: ${groups.join(" → ")}`, async ({ page }) => {
+    test(`${path}: ${groups.join(" → ") || "nincs csoportcím"}`, async ({ page }) => {
       const errors = await collectErrors(page);
       await page.goto(path);
       await expect(page.locator("h3")).toHaveText(groups);
@@ -40,6 +42,13 @@ test.describe("galéria csoportjai", () => {
 });
 
 test.describe("nagyító ablak", () => {
+  test("egyetlen csoportnál a számláló mellett nincs csoportnév", async ({ page }) => {
+    await openGallery(page, "/munkak/projektkoveto/");
+    await thumbs(page).first().click();
+    await expect(counter(page)).toHaveText("1 / 8");
+    await expect(lightbox(page).getByText("Nyilvános oldal")).toHaveCount(0);
+  });
+
   test("megnyílik, a képernyőn belül marad, alatta az oldal nem görög", async ({ page }) => {
     const errors = await collectErrors(page);
     await openGallery(page, KUNMADARAS);
@@ -47,7 +56,8 @@ test.describe("nagyító ablak", () => {
     await expect(lightbox(page)).toHaveJSProperty("open", true);
     // Megnyitáskor az ablak kapja a fókuszt, nem a nagyítás gomb (Safariban kiemelve úgy nézne ki, mintha be lenne kapcsolva).
     await expect(lightbox(page)).toBeFocused();
-    await expect(counter(page)).toHaveText("1 / 9 · Admin felület");
+    await expect(counter(page)).toHaveText("1 / 9");
+    await expect(groupLabel(page)).toHaveText("Admin felület");
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
     const image = lightbox(page).locator("img");
     await expect(image).toHaveAttribute("alt", /^Statisztika/);
@@ -131,7 +141,8 @@ test.describe("nagyító ablak", () => {
     await next.click();
     await expect(counter(page)).toHaveText(/^3 \/ 9/);
     for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight");
-    await expect(counter(page)).toHaveText("9 / 9 · Nyilvános oldal");
+    await expect(counter(page)).toHaveText("9 / 9");
+    await expect(groupLabel(page)).toHaveText("Nyilvános oldal");
     await expect(next).toBeHidden();
     await prev.click();
     await expect(counter(page)).toHaveText(/^8 \/ 9/);
@@ -164,14 +175,6 @@ test.describe("nagyító ablak", () => {
       const shift = page.viewportSize()!.width >= 768 ? Math.abs(state[1].y - before[1].y) : Math.abs(middle(state[1]) - middle(before[1]));
       expect(shift, "a felirat helyben marad").toBeLessThan(1);
     }
-  });
-
-  test("egyetlen képnél egyik nyíl sem látszik", async ({ page }) => {
-    await openGallery(page, "/munkak/pollakfind/");
-    await thumbs(page).first().click();
-    await expect(counter(page)).toHaveText(/^1 \/ 1/);
-    await expect(lightbox(page).locator('button[aria-label="Előző kép"]')).toBeHidden();
-    await expect(lightbox(page).locator('button[aria-label="Következő kép"]')).toBeHidden();
   });
 
   test("a nagyítás kétszeres és görgethető, közben a nyíl nem lapoz", async ({ page }) => {
@@ -216,7 +219,8 @@ test.describe("nagyító ablak", () => {
   test("angolul angol a felirat és a gombok", async ({ page }) => {
     await openGallery(page, "/en/work/kunmadaras-drift/");
     await thumbs(page).first().click();
-    await expect(counter(page)).toHaveText("1 / 9 · Admin interface");
+    await expect(counter(page)).toHaveText("1 / 9");
+    await expect(groupLabel(page)).toHaveText("Admin interface");
     await expect(lightbox(page).getByRole("button", { name: "Next image" })).toBeEnabled();
     await expect(lightbox(page).getByRole("button", { name: "Close" })).toBeVisible();
   });

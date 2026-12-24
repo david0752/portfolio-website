@@ -3,8 +3,8 @@
 import Projekt from "../../views/Projekt.astro";
 import { caseStudies } from "../../content/projects.ts";
 
-export async function getStaticPaths() {
-  return (await caseStudies()).map((project) => ({ params: { slug: project.slug } }));
+export function getStaticPaths() {
+  return caseStudies.map((project) => ({ params: { slug: project.slug } }));
 }
 
 const { slug } = Astro.params;

@@ -18,7 +18,7 @@ const MESSAGE_MAX_HEIGHT = 200;
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "success"; text: string } | { kind: "error"; text: string };
 
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-line bg-card-navy px-4 py-3 text-ice-white placeholder:text-slate transition-colors focus:border-signal-blue focus:outline-none focus-visible:outline-2 focus-visible:outline-neon-cyan";
+  "mt-2 w-full rounded-lg border border-line bg-card px-4 py-3 text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-neon";
 
 export function ContactForm({ lang }: { lang: Lang }) {
   const t = messages(lang);
@@ -86,7 +86,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
   const sending = status.kind === "sending";
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="rounded-[14px] border border-line bg-deep-navy p-6 sm:p-8" noValidate={false}>
+    <form ref={formRef} onSubmit={handleSubmit} className="rounded-[14px] bg-band p-6 sm:p-8" noValidate={false}>
       <div className="mb-5">
         <Select
           label={f.topic}
@@ -103,7 +103,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-ice-white">
+        <label className="block text-sm font-medium text-ink">
           {f.name}
           <input
             type="text"
@@ -116,7 +116,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
             className={fieldClass}
           />
         </label>
-        <label className="block text-sm font-medium text-ice-white">
+        <label className="block text-sm font-medium text-ink">
           {f.email}
           <input
             type="email"
@@ -131,7 +131,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
         </label>
       </div>
 
-      <label className="mt-5 block text-sm font-medium text-ice-white">
+      <label className="mt-5 block text-sm font-medium text-ink">
         {f.message}
         <textarea
           ref={messageRef}
@@ -146,7 +146,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
           className={`${fieldClass} resize-none`}
         />
       </label>
-      <p className="mt-2 text-right font-mono text-xs text-slate" aria-live="polite">
+      <p className="mt-2 text-right font-mono text-xs text-muted" aria-live="polite">
         {message.length} / {CONTACT_LIMITS.message}
       </p>
 
@@ -159,9 +159,9 @@ export function ContactForm({ lang }: { lang: Lang }) {
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate">
+        <p className="text-sm text-muted">
           {f.privacyBefore}
-          <a href={paths(lang).privacy} className="text-signal-blue underline underline-offset-4">
+          <a href={paths(lang).privacy} className="text-accent underline underline-offset-4">
             {f.privacyLink}
           </a>
           {f.privacyAfter}
@@ -180,10 +180,10 @@ export function ContactForm({ lang }: { lang: Lang }) {
 
       <div aria-live="polite">
         {status.kind === "success" && (
-          <p className="mt-5 rounded-lg border border-signal-blue/40 bg-signal-blue/10 px-4 py-3 text-sm text-ice-white">{status.text}</p>
+          <p className="mt-5 rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-ink">{status.text}</p>
         )}
         {status.kind === "error" && (
-          <p role="alert" className="mt-5 rounded-lg border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-ice-white">
+          <p role="alert" className="mt-5 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-sm text-ink">
             {status.text}
           </p>
         )}

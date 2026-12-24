@@ -9,11 +9,12 @@ export interface Project {
   type: Record<Lang, string>;
   // Egysoros alcím: a kártya alján és a projektoldal címe alatt.
   tagline: Record<Lang, string>;
-  // Két-három mondatos leírás a projektoldal tetején (és az llms.txt-ben).
+  // Két-három mondatos leírás a projektoldal tetején, saját programnál a kezdőlapon is (és az llms.txt-ben).
   summary: Record<Lang, string>;
   // Mi volt a fejlesztő szerepe (pl. „Tervezés és fejlesztés”).
   role: Record<Lang, string>;
-  // Fő funkciók röviden; a kártya és a projektoldal ezt listázza, amíg nincs képernyőkép.
+  // Fő funkciók röviden: saját programnál a kezdőlapi kártya mellett állnak; a kártya és a projektoldal is ezt listázza,
+  // amíg nincs képernyőkép.
   features: Record<Lang, string[]>;
   // Projektoldal: kiemelt funkciók és technikai döntések, pontokba szedve.
   highlights: Record<Lang, string[]>;
@@ -35,10 +36,9 @@ export interface Project {
   screenshots?: Screenshot[];
   // Rövid megjegyzés a galéria címe alatt (pl. hogy az admin képeken mintaadatok vannak).
   screenshotNote?: Record<Lang, string>;
-  // Iskolai csapatprojekt: a kezdőlapon az „Iskolai projektek” szekcióba kerül (nem a Munkáim közé), és a projektoldalon
-  // a decisions oszlop címe „az én részem” (mit csinált a fejlesztő a csapatban).
-  school?: boolean;
-  // Kiemelt: a kezdőlapon ez látszik, ha a csoportjában 4-nél több projekt van (utils/featured.ts, legfeljebb 4).
+  // Saját használatra írt program, nem ügyfélmunka: a kezdőlapon és a Minden projektem oldalon külön szekcióban áll.
+  own?: boolean;
+  // Kiemelt: a kezdőlapon ez látszik, ha a szekciójában 4-nél több projekt van (utils/featured.ts, legfeljebb 4).
   featured?: boolean;
   // Van-e saját projektoldal (a kártya csak akkor link, és csak akkor készül oldal).
   hasCaseStudy: boolean;

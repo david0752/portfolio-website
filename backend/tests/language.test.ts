@@ -4,6 +4,7 @@
  * biztonsági fejléceket. A Worker fetch függvényét hívják hamis ASSETS-szel.
  */
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { acceptsHungarian, englishPath } from "../src/middleware/LanguageRedirect.middleware.js";
@@ -26,7 +27,7 @@ describe("englishPath", () => {
     expect(englishPath("/")).toBe("/en/");
     expect(englishPath("/adatvedelem/")).toBe("/en/privacy/");
     expect(englishPath("/munkak/")).toBe("/en/work/");
-    expect(englishPath("/munkak/pollakfind/")).toBe("/en/work/pollakfind/");
+    expect(englishPath("/munkak/kunmadaras-drift/")).toBe("/en/work/kunmadaras-drift/");
     expect(englishPath("/en/")).toBeNull();
     expect(englishPath("/favicon.svg")).toBeNull();
   });
@@ -42,11 +43,37 @@ describe("acceptsHungarian", () => {
   });
 });
 
+describe("biztonsági fejlécek", () => {
+  it("minden válaszon ott vannak: oldal, nyelvi átirányítás, API-hiba", async () => {
+    const responses = [
+      await visit("/", { "Accept-Language": "hu" }),
+      await visit("/", { "Accept-Language": "en-US" }),
+      await visit("/api/nincs-ilyen"),
+      await visit("/api/contact"),
+    ];
+    expect(responses.map((response) => response.status)).toEqual([200, 302, 404, 405]);
+    for (const { headers } of responses) {
+      expect(headers.get("X-Frame-Options")).toBe("DENY");
+      expect(headers.get("X-Content-Type-Options")).toBe("nosniff");
+      expect(headers.get("Strict-Transport-Security")).toContain("max-age=63072000");
+      expect(headers.get("Cross-Origin-Opener-Policy")).toBe("same-origin");
+    }
+  });
+
+  it("a statikus fájlok listája (_headers) ugyanaz, mint a Workeré", async () => {
+    const block = readFileSync(new URL("../../frontend/public/_headers", import.meta.url), "utf8").split("\n/*")[1].split(/\r?\n\r?\n/)[0];
+    const { headers } = await visit("/api/nincs-ilyen");
+    const rules = block.trim().split(/\r?\n/).map((line) => line.trim().split(/: (.*)/));
+    expect(rules).toHaveLength(6);
+    for (const [name, value] of rules) expect(headers.get(name)).toBe(value);
+  });
+});
+
 describe("nyelvi átirányítás", () => {
   it("nem magyar böngészőt a magyar oldalról az angol párra küld, a lekérdezést megtartva", async () => {
-    const response = await visit("/munkak/pollakfind/?ref=x", { "Accept-Language": "en-US,en;q=0.9" });
+    const response = await visit("/munkak/kunmadaras-drift/?ref=x", { "Accept-Language": "en-US,en;q=0.9" });
     expect(response.status).toBe(302);
-    expect(response.headers.get("Location")).toBe("/en/work/pollakfind/?ref=x");
+    expect(response.headers.get("Location")).toBe("/en/work/kunmadaras-drift/?ref=x");
     expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
 

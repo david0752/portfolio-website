@@ -1,12 +1,11 @@
 /**
- * A portfólió projektjei, a kezdőlap Munkák blokkja és a projektoldalak (munkak/<slug>) ebből épülnek.
+ * A portfólió projektjei, a kezdőlap Munkák és Saját használatra blokkja és a projektoldalak (munkak/<slug>) ebből épülnek.
  * Új projekt = új elem a tömbben. Csak valós, jóváhagyott tartalom kerülhet ide.
  */
 
-// Iskolai projekt képe: a PollakFind az élő oldalról (Info VI → Aula útvonal).
-import pollakfindImage from "../assets/projects/pollakfind/pollakfind.webp?url";
 import type { Lang } from "../i18n/index.ts";
 import type { ComparisonPage, ComparisonShot, Project, Screenshot } from "../types/project.ts";
+import projektkovetoCover from "../assets/projects/projektkoveto/cover.webp?url";
 
 // Legfeljebb ennyi galériakép lehet projektenként; ha több, a build hibával megáll.
 export const SCREENSHOT_LIMIT = 12;
@@ -23,10 +22,9 @@ function sizesOf(files: Record<string, string>, name: string): { url: string; wi
   return sizes;
 }
 
-// A galériaképek (assets/projects/<slug>/admin-*.webp és site-*.webp) URL-jei, méretenként külön fájlban
-// (pl. admin-stats-800.webp, admin-stats-2400.webp). Kunmadaras: bemutató adatbázisból, kitalált nevekkel;
-// PollakFind: az élő oldalról.
-const shotFiles = import.meta.glob<string>("../assets/projects/*/{admin,site}-*.webp", { eager: true, query: "?url", import: "default" });
+// A galériaképek (assets/projects/<slug>/admin-*.webp, site-*.webp és programnál app-*.webp) URL-jei, méretenként külön
+// fájlban (pl. admin-stats-800.webp, admin-stats-2400.webp). Mind bemutató adatbázisból készült, kitalált nevekkel.
+const shotFiles = import.meta.glob<string>("../assets/projects/*/{admin,site,app}-*.webp", { eager: true, query: "?url", import: "default" });
 
 // Galériakép a „<slug>/<név>” fájlcsaládból: a legkisebb méret a src, mind a srcSet-ben.
 function screenshot(name: string, caption: Record<Lang, string>, admin = false): Screenshot {
@@ -134,59 +132,67 @@ export const projects: Project[] = [
     },
     hasCaseStudy: true,
   },
-  // Iskolai csapatprojektek (Pollák Antal Technikum). „Az én részem” a fejlesztő commitjaiból, általa jóváhagyva.
   {
-    slug: "pollakfind",
-    title: "PollakFind",
-    year: "2025",
-    type: { hu: "Iskolai projekt · webalkalmazás", en: "School project · web app" },
-    tagline: { hu: "Teremkereső és útvonaltervező a Pollák épületéhez", en: "Room finder and route planner for the Pollák building" },
+    slug: "projektkoveto",
+    title: "Projektkövető",
+    year: "2026",
+    own: true,
+    type: { hu: "Asztali program + Android-app", en: "Desktop program + Android app" },
+    tagline: { hu: "Asztali program és Android-app a munkámhoz", en: "A desktop program and Android app for my work" },
     summary: {
-      hu: "A Pollák Antal Technikum teremkeresője: megadod, honnan hová mész, és az oldal emeletenként megmutatja az utat, QR-kóddal a telefonodra is.",
-      en: "Room finder for Pollák Antal Technical School: pick a start and a destination, and it shows the route floor by floor, with a QR code for your phone.",
+      hu: "Ebben kezelem az ügyfélprojektjeimet az ajánlattól a karbantartásig: határidők, munkaidő, számlák és az élő oldalak figyelése egy helyen.",
+      en: "I run my client projects in it, from the first offer to maintenance: deadlines, working hours, invoices and live site monitoring in one place.",
     },
-    role: { hu: "Frontend-fejlesztés, 6 fős csapatban", en: "Frontend development in a team of six" },
+    role: { hu: "Tervezés és fejlesztés", en: "Design and development" },
     features: {
-      hu: ["teremkereső", "útvonal", "emeletek", "QR-kód", "3D nézet"],
-      en: ["room search", "route", "floors", "QR code", "3D view"],
+      hu: ["teendők és határidők", "munkaidő", "számlák és havidíjak", "oldalfigyelő értesítéssel", "jegyzetek", "Android-app"],
+      en: ["to-dos and deadlines", "working hours", "invoices and monthly fees", "site monitoring with alerts", "notes", "Android app"],
     },
     highlights: {
       hu: [
-        "Kezdőpont és célállomás kereséssel, választható termekkel.",
-        "Útvonal emeletenként: földszint, 1. és 2. emelet.",
-        "QR-kód, hogy az útvonalat a telefonon folytasd.",
-        "3D nézet az épületről.",
+        "A szerződéses kötelezettségek és határidők maguktól megjelennek a teendők között.",
+        "Összeszámolja a ráfordított időt, nyilvántartja a számlákat és a havidíjakat, és mutatja a kintlévőséget.",
+        "Percenként ellenőrzi az élő oldalakat, és értesítést küld, ha valamelyik leáll vagy elmarad a napi mentése.",
+        "Ugyanazok az adatok a laptopon, az asztali gépen és a telefonon, internet nélkül is.",
       ],
       en: [
-        "Start point and destination with search and selectable rooms.",
-        "Route floor by floor: ground, first and second floor.",
-        "A QR code to continue the route on your phone.",
-        "A 3D view of the building.",
+        "Contract duties and deadlines show up among the to-dos by themselves.",
+        "Adds up the time spent, keeps track of invoices and monthly fees, and shows what is still unpaid.",
+        "Checks the live sites every minute and sends an alert when one goes down or misses its daily backup.",
+        "The same data on the laptop, the desktop PC and the phone, even offline.",
       ],
     },
     decisions: {
       hu: [
-        "Telefonos és laptopos nézet.",
-        "A kereső és a választható termek.",
-        "Emeletválasztás és a visszaállítás gomb.",
-        "TV mód kivetítőre.",
-        "A CSS rendezése, a felesleges kód kiszedése.",
+        "Rust és Tauri: a Windows-program és az Android-app ugyanabból a kódból készül.",
+        "Helyi SQLite-adatbázis: minden módosítás először a saját eszközre kerül, a szinkron a háttérben fut.",
+        "Végponttól végpontig titkosított szinkron saját szerveren, amely a tartalmat nem tudja elolvasni.",
+        "Napi titkosított biztonsági mentés, 14 napra visszamenőleg, a haviak egy évig.",
       ],
       en: [
-        "Phone and laptop layouts.",
-        "The search and the selectable rooms.",
-        "Floor selection and the reset button.",
-        "TV mode for a projector.",
-        "Tidying the CSS and removing unused code.",
+        "Rust and Tauri: the Windows program and the Android app are built from the same code.",
+        "Local SQLite database: every change is saved on the device first, syncing runs in the background.",
+        "End-to-end encrypted sync on my own server, which cannot read the content.",
+        "Daily encrypted backups kept for 14 days, monthly ones for a year.",
       ],
     },
-    tags: ["React", "JavaScript", "Vite", "Express", "Three.js", "Docker"],
-    url: "https://find.pollak.info/",
-    repo: "https://github.com/pollak-projektek/pollak-find",
-    image: pollakfindImage,
-    // A 2D útvonal már a projekt fő képe, ezért a galériában csak a 3D nézet szerepel.
-    screenshots: [screenshot("pollakfind/site-3d", { hu: "Az útvonal 3D nézetben", en: "The route in 3D view" })],
-    school: true,
+    tags: ["Rust", "Tauri", "React", "TypeScript", "SQLite"],
+    status: { hu: "Saját használatra készült, nem nyilvános", en: "Built for my own use, not public" },
+    image: projektkovetoCover,
+    screenshots: [
+      screenshot("projektkoveto/app-todos", { hu: "Teendők minden projektből, határidő szerint", en: "To-dos from every project, by deadline" }),
+      screenshot("projektkoveto/app-project", { hu: "Egy projekt életútja és kötelezettségei", en: "The life of a project and its obligations" }),
+      screenshot("projektkoveto/app-bugs", { hu: "Hibák és kérések, javasolt elszámolással", en: "Bugs and requests, with suggested billing" }),
+      screenshot("projektkoveto/app-finance", { hu: "Pénzügyek: bevétel havonta és várható befizetések", en: "Finances: monthly income and expected payments" }),
+      screenshot("projektkoveto/app-monitor", { hu: "Figyelő: elérhetőség, válaszidő, napi mentés", en: "Monitor: uptime, response time, daily backup" }),
+      screenshot("projektkoveto/app-notes", { hu: "Jegyzetek", en: "Notes" }),
+      screenshot("projektkoveto/app-phone", { hu: "Ugyanez telefonon", en: "The same on a phone" }),
+      screenshot("projektkoveto/app-light", { hu: "Világos témában", en: "In the light theme" }),
+    ],
+    screenshotNote: {
+      hu: "A képek bemutató adatokkal készültek, az ügyfelek kitaláltak.",
+      en: "The app is in Hungarian. The screenshots use demo data; the clients are made up.",
+    },
     hasCaseStudy: true,
   },
 ];
@@ -198,17 +204,9 @@ for (const project of projects) {
   if (pages > COMPARISON_PAGE_LIMIT) throw new Error(`Legfeljebb ${COMPARISON_PAGE_LIMIT} oldalpár lehet a csúszkán, a(z) ${project.slug} projektnél ${pages} van`);
 }
 
-/**
- * Az oldalon megjelenő projektek: élesben csak a fenti valódiak, fejlesztői módban a példakártyák is
- * (content/sampleProjects.ts). A dinamikus import miatt a példák és a képeik élesben a buildbe sem kerülnek be.
- */
-export async function allProjects(): Promise<Project[]> {
-  if (!import.meta.env.DEV) return projects;
-  const { sampleProjects } = await import("./sampleProjects.ts");
-  return [...projects, ...sampleProjects];
-}
+// A két szekció: ügyfeleknek készült munkák és a saját használatra írt programok.
+export const clientProjects = projects.filter((project) => !project.own);
+export const ownProjects = projects.filter((project) => project.own);
 
 // A saját oldallal rendelkező projektek (ezekhez készül munkak/<slug> oldal, sorrendben).
-export async function caseStudies(): Promise<Project[]> {
-  return (await allProjects()).filter((project) => project.hasCaseStudy);
-}
+export const caseStudies = projects.filter((project) => project.hasCaseStudy);

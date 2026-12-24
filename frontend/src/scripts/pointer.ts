@@ -1,6 +1,6 @@
 /**
- * Az egér helyét CSS-változókba (--mx, --my) írja minden data-pointer jelölésű elemen; a hero rács és a
- * kártyák egérkövető fénye (index.css) ebből dolgozik. Sima böngészőscript (Layout.astro tölti be), nem kell
+ * Az egér helyét CSS-változókba (--mx, --my) írja minden data-pointer jelölésű elemen; a hero rács egérkövető
+ * fénye (index.css) ebből dolgozik. Sima böngészőscript (Layout.astro tölti be), nem kell
  * hozzá React. Csak egérre, így érintésnél nincs felesleges munka.
  */
 

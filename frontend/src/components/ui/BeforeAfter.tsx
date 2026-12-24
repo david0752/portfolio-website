@@ -27,7 +27,7 @@ const VIEWS: Record<ComparisonView, { width: number; height: number; frame: stri
 };
 
 // Előtte / utána címke a keret alsó sarkaiban (fent a képernyőképek menüsora van, azt ne takarja).
-const label = "pointer-events-none absolute bottom-3 rounded-full bg-midnight/85 px-2.5 py-1 font-mono text-xs text-ice-white";
+const label = "always-dark pointer-events-none absolute bottom-3 rounded-full bg-page/85 px-2.5 py-1 text-sm text-ink";
 
 export function BeforeAfter({ comparison, lang }: Props) {
   const t = messages(lang).work;
@@ -102,7 +102,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
           <div
             role="tablist"
             aria-label={t.comparePages}
-            className="grid w-full grid-cols-3 gap-0.5 rounded-[18px] border border-line p-0.5 font-mono text-xs sm:flex sm:w-auto sm:rounded-full"
+            className="grid w-full grid-cols-3 gap-0.5 rounded-[18px] border border-line p-0.5 text-sm sm:flex sm:w-auto sm:rounded-full"
           >
             {pages.map((item, index) => (
               <button
@@ -121,7 +121,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
                 onPointerEnter={() => preload(index)}
                 onFocus={() => preload(index)}
                 className={`rounded-full px-2 py-1.5 whitespace-nowrap transition-colors sm:px-3 ${
-                  index === current ? "bg-card-navy-hi text-ice-white" : "text-slate lg:hover:text-ice-white"
+                  index === current ? "bg-card-hi text-ink" : "text-muted lg:hover:text-ink"
                 }`}
               >
                 {item.label[lang]}
@@ -130,7 +130,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
           </div>
         )}
         <div className="flex flex-1 items-center justify-between gap-4 sm:flex-none">
-          <div role="group" aria-label={t.compareView} className="flex rounded-full border border-line p-0.5 font-mono text-xs">
+          <div role="group" aria-label={t.compareView} className="flex rounded-full border border-line p-0.5 text-sm">
             {(["desktop", "mobile"] as const).map((item) => (
               <button
                 key={item}
@@ -138,14 +138,14 @@ export function BeforeAfter({ comparison, lang }: Props) {
                 aria-pressed={view === item}
                 onClick={() => setView(item)}
                 className={`rounded-full px-3 py-1.5 transition-colors ${
-                  view === item ? "bg-card-navy-hi text-ice-white" : "text-slate lg:hover:text-ice-white"
+                  view === item ? "bg-card-hi text-ink" : "text-muted lg:hover:text-ink"
                 }`}
               >
                 {t[item]}
               </button>
             ))}
           </div>
-          <p className="font-mono text-xs text-slate">{t.compareHint}</p>
+          <p className="text-sm text-muted">{t.compareHint}</p>
         </div>
       </div>
 
@@ -158,7 +158,7 @@ export function BeforeAfter({ comparison, lang }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (touch.current = null)}
-        className={`relative mx-auto mt-4 cursor-ew-resize touch-pan-y overflow-hidden rounded-[14px] border border-line bg-deep-navy select-none ${size.frame}`}
+        className={`relative mx-auto mt-4 cursor-ew-resize touch-pan-y overflow-hidden rounded-[14px] border border-line bg-band select-none ${size.frame}`}
         style={{ aspectRatio: `${size.width} / ${size.height}`, "--pos": `${position}%` } as CSSProperties}
       >
         <img {...image} src={shots.before.src} srcSet={shots.before.srcSet} alt={t.beforeAlt(page.label[lang], view)} className="absolute inset-0 h-full w-full object-cover" />
@@ -190,10 +190,10 @@ export function BeforeAfter({ comparison, lang }: Props) {
           aria-valuetext={`${position}%`}
           className="peer pointer-events-none absolute inset-0 m-0 h-full w-full opacity-0"
         />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-ice-white/90" style={{ left: "var(--pos)" }} />
+        <span aria-hidden="true" className="always-dark pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-ink/90" style={{ left: "var(--pos)" }} />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 grid h-10 w-10 -translate-1/2 place-items-center rounded-full border border-ice-white/90 bg-midnight/90 text-ice-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-neon-cyan"
+          className="always-dark pointer-events-none absolute top-1/2 grid h-10 w-10 -translate-1/2 place-items-center rounded-full border border-ink/90 bg-page/90 text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-neon"
           style={{ left: "var(--pos)" }}
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -206,14 +206,14 @@ export function BeforeAfter({ comparison, lang }: Props) {
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm">
           {comparison.archive && (
             // Csak a szöveg kap aláhúzást (a nyíl nem), mint a többi nyilas linknél.
-            <a href={comparison.archive} className="group inline-flex items-center gap-2 font-medium text-signal-blue">
+            <a href={comparison.archive} className="group inline-flex items-center gap-2 font-medium text-accent">
               <span className="underline-offset-4 lg:group-hover:underline">{t.archive}</span>
               <span aria-hidden="true" className="transition-transform lg:group-hover:translate-x-0.5">
                 →
               </span>
             </a>
           )}
-          {comparison.note && <p className="text-slate">{comparison.note[lang]}</p>}
+          {comparison.note && <p className="text-muted">{comparison.note[lang]}</p>}
         </div>
       )}
     </div>

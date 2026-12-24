@@ -1,4 +1,4 @@
-// A galériaképek (assets/projects/<slug>/admin-*.webp, site-*.webp) 16:9-esek: a nagyító ablak (ui/Gallery.tsx) a
+// A galériaképek (assets/projects/<slug>/admin-*.webp, site-*.webp, app-*.webp) 16:9-esek: a nagyító ablak (ui/Gallery.tsx) a
 // kép keretét betöltés előtt 16:9-re méretezi, hogy lapozáskor semmi ne ugorjon el. Más arányú kép itt megbukik.
 // Az előtte / utána képek ({old,new}-*.webp) pontosan a csúszka keretének méretei (ui/BeforeAfter.tsx: 1536×864 és
 // 390×844 px-es ablak 2×-es képe), különben a keret levágná vagy a két kép elcsúszna egymáshoz képest.
@@ -22,7 +22,7 @@ function webpSize(file: string): { width: number; height: number } {
 }
 
 const shots = readdirSync(ROOT, { recursive: true, encoding: "utf8" })
-  .filter((file) => /(^|[\\/])(admin|site)-[^\\/]+\.webp$/.test(file))
+  .filter((file) => /(^|[\\/])(admin|site|app)-[^\\/]+\.webp$/.test(file))
   .map((file) => join(ROOT, file));
 
 describe("galériaképek", () => {

@@ -4,19 +4,19 @@
  */
 
 import type { Lang } from "../i18n/index.ts";
-import { CONTACT_EMAIL } from "../utils/contact.ts";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "../utils/contact.ts";
 
-const UPDATED = "2026-11-12";
+const UPDATED = "2026-12-24";
 
 const CONTENT: Record<Lang, { title: string; updated: string; sections: { heading: string; text: string }[] }> = {
   hu: {
     title: "Adatvédelmi tájékoztató",
     updated: "Utolsó frissítés",
     sections: [
-      { heading: "Adatkezelő", text: `Szántó Dávid, e-mail: ${CONTACT_EMAIL}.` },
+      { heading: "Adatkezelő", text: `Szántó Dávid, e-mail: ${CONTACT_EMAIL}, telefon: ${CONTACT_PHONE}.` },
       {
         heading: "Milyen adatokat kezelek?",
-        text: "A kapcsolati űrlapon megadott nevet, e-mail-címet és üzenetet. Az oldal nem követi a látogatókat, nincs rajta látogatottság-mérés, és nem tölt be külső szolgáltatást (a betűtípusok is innen érkeznek). Saját sütit nem használ; az egyetlen kivétel a Cloudflare biztonsági ellenőrzése, lásd lent. Ha kívülről, nem magyar nyelvű böngészővel nyitod meg az oldalt, a böngésződ nyelvi beállítása alapján az angol változatot kapod; ezt a beállítást csak a választáshoz olvasom, nem tárolom. Utána a nyelvet az oldal címe (URL) határozza meg, a böngésződben semmit nem tárolok.",
+        text: "A kapcsolati űrlapon megadott nevet, e-mail-címet és üzenetet; ha telefonon keresel, a telefonszámodat, amely a készülékem hívásnaplójába kerül. Az oldal nem követi a látogatókat, nincs rajta látogatottság-mérés, és nem tölt be külső szolgáltatást (a betűtípusok is innen érkeznek). Saját sütit nem használ; az egyetlen kivétel a Cloudflare biztonsági ellenőrzése, lásd lent. Ha kívülről, nem magyar nyelvű böngészővel nyitod meg az oldalt, a böngésződ nyelvi beállítása alapján az angol változatot kapod; ezt a beállítást csak a választáshoz olvasom, nem tárolom. Utána a nyelvet az oldal címe (URL) határozza meg. A világos vagy sötét megjelenés az eszközöd beállítását követi; ha a gombbal átváltod, a választásod a böngésződ helyi tárhelyén marad, hogy legközelebb is így lásd. Hozzám nem jut el, és a böngésző adatainak törlésével eltűnik. Mást nem tárolok a böngésződben.",
       },
       {
         heading: "Mit csinál a Cloudflare?",
@@ -44,10 +44,10 @@ const CONTENT: Record<Lang, { title: string; updated: string; sections: { headin
     title: "Privacy notice",
     updated: "Last updated",
     sections: [
-      { heading: "Data controller", text: `Dávid Szántó, e-mail: ${CONTACT_EMAIL}.` },
+      { heading: "Data controller", text: `Dávid Szántó, e-mail: ${CONTACT_EMAIL}, phone: ${CONTACT_PHONE}.` },
       {
         heading: "What data do I process?",
-        text: "The name, e-mail address and message you enter in the contact form. The site does not track visitors, has no analytics and loads no third-party services (fonts come from the site itself). It sets no cookies of its own; the only exception is Cloudflare's security check, see below. If you open the site from elsewhere with a browser that is not set to Hungarian, your browser's language setting sends you to the English version; I only read this setting to make that choice and do not store it. After that, the language is set by the page address (URL); nothing is stored in your browser.",
+        text: "The name, e-mail address and message you enter in the contact form; if you call me, your phone number, which appears in my phone's call log. The site does not track visitors, has no analytics and loads no third-party services (fonts come from the site itself). It sets no cookies of its own; the only exception is Cloudflare's security check, see below. If you open the site from elsewhere with a browser that is not set to Hungarian, your browser's language setting sends you to the English version; I only read this setting to make that choice and do not store it. After that, the language is set by the page address (URL). The light or dark look follows your device's setting; if you switch it with the button, your choice stays in your browser's local storage so you see the same next time. It is never sent to me, and clearing your browser data removes it. I store nothing else in your browser.",
       },
       {
         heading: "What does Cloudflare do?",
@@ -79,7 +79,7 @@ export function Adatvedelem({ lang }: { lang: Lang }) {
   return (
     <article className="mx-auto max-w-3xl px-5 py-24 md:px-8 md:py-32">
       <h1 className="text-[clamp(1.75rem,2vw+1rem,2.5rem)] font-semibold tracking-[-0.02em]">{content.title}</h1>
-      <p className="mt-3 font-mono text-xs tracking-[0.08em] text-slate uppercase">
+      <p className="mt-3 text-sm text-muted">
         {content.updated}: {UPDATED}
       </p>
       <div className="mt-12 space-y-10">

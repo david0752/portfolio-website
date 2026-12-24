@@ -1,5 +1,5 @@
 /**
- * Egy projekt saját oldala (munkak/<slug>, en/work/<slug>): vissza link, szerep · év, cím, alcím, leírás,
+ * Egy projekt saját oldala (munkak/<slug>, en/work/<slug>): vissza link, cím, alcím, szerep és év, leírás,
  * élő oldal gomb (vagy az állapota, ha még nincs élesben) és a forráskód gomb (ha van nyilvános repó), mellette a projekt
  * látványa. Felújított oldalnál (project.comparison) a cím alatt teljes szélességben az előtte / utána csúszka áll, és a
  * leírás meg a gombok alá kerülnek. Ezek alatt a kiemelt funkciók és a technikai döntések két oszlopban, a képernyőképek
@@ -26,37 +26,44 @@ interface Props {
   gallery?: ReactNode;
 }
 
-// Kis, kódkomment stílusú blokkcím (h2), mint a kezdőlap szekcióinak címkéje.
-function Label({ children }: { children: string }) {
+// Egy blokk címe a projektoldalon.
+function BlockTitle({ children }: { children: string }) {
+  return <h2 className="text-xl font-semibold tracking-[-0.01em] md:text-2xl">{children}</h2>;
+}
+
+// Felsorolás a kiemelt funkciókhoz és a technikai döntésekhez.
+function Points({ items }: { items: string[] }) {
   return (
-    <h2 className="font-mono text-sm font-normal text-slate">
-      <span aria-hidden="true" className="text-signal-blue">
-        {"// "}
-      </span>
-      {children}
-    </h2>
+    <ul className="mt-5 list-disc space-y-3 pl-5 marker:text-accent md:mt-6 md:space-y-4">
+      {items.map((item) => (
+        <li key={item} className="pl-1 text-[0.9375rem] leading-relaxed md:text-[1.0625rem]">
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function CaseStudy({ project, lang, next, children, gallery }: Props) {
   const t = messages(lang);
   const home = paths(lang).home;
-  // Az iskolai és a rendes munkák külön listák: a vissza link a projekt saját szekciójába visz a kezdőlapon.
-  const list = project.school
-    ? { href: `${home}#iskolai`, label: t.school.title }
-    : { href: `${home}#munkak`, label: t.work.allWork };
+  // A felső vissza link a kezdőlapnak abba a szekciójába visz, ahol a projekt kártyája áll.
+  const list = { href: `${home}#munkak`, label: t.work.allWork };
+  const back = project.own ? { href: `${home}#sajat`, label: t.own.title } : list;
+  // Az utolsó projekt alján: ügyfélmunkáról a többi munkához, saját programról az összes projekthez.
+  const end = project.own ? { href: paths(lang).projects, label: t.projects.title } : list;
 
-  // Szerep · év, cím és alcím: mindkét elrendezés teteje.
+  // Cím, alcím, szerep és év: mindkét elrendezés teteje.
   const title = (
     <>
-      <p className="font-mono text-xs tracking-[0.08em] text-slate uppercase">
-        {project.role[lang]} · {project.year}
-      </p>
       {/* Telefonon kisebb betűk: a cím a kezdőlap szekciócímeihez, a szöveg a kártyákhoz igazodik. */}
-      <h1 className="mt-5 text-[1.875rem] leading-[1.1] font-semibold tracking-[-0.03em] md:text-[clamp(2.5rem,3vw+1rem,3.75rem)] md:leading-[1.05]">
+      <h1 className="text-[1.875rem] leading-[1.1] font-semibold tracking-[-0.03em] md:text-[clamp(2.5rem,3vw+1rem,3.75rem)] md:leading-[1.05]">
         {project.title}
       </h1>
-      <p className="mt-3 text-lg text-mist md:mt-4 md:text-xl">{project.tagline[lang]}</p>
+      <p className="mt-3 text-lg text-body md:mt-4 md:text-xl">{project.tagline[lang]}</p>
+      <p className="mt-2 text-sm text-muted">
+        {project.role[lang]}, {project.year}
+      </p>
     </>
   );
 
@@ -73,8 +80,8 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
           </a>
         ) : (
           project.status && (
-            <p className="inline-flex items-center gap-3 text-sm text-mist">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal-blue" />
+            <p className="inline-flex items-center gap-3 text-sm text-body">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
               {project.status[lang]}
             </p>
           )
@@ -94,9 +101,9 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
 
   return (
     <article className="mx-auto max-w-280 px-5 pt-10 pb-24 md:px-8 md:pt-14 xl:px-0">
-      <a href={list.href} className="inline-flex items-center gap-2 font-mono text-sm text-slate transition-colors hover:text-ice-white">
+      <a href={back.href} className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
         <span aria-hidden="true">←</span>
-        {list.label}
+        {back.label}
       </a>
 
       {project.comparison ? (
@@ -106,7 +113,7 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
             {title}
           </header>
           <section data-reveal className="mt-10 md:mt-12">
-            <Label>{t.work.compare}</Label>
+            <BlockTitle>{t.work.compare}</BlockTitle>
             <div className="mt-5">{children}</div>
           </section>
           <div className="mt-6 md:mt-8">{intro}</div>
@@ -126,24 +133,12 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
 
       <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-16 lg:mt-28">
         <section data-reveal>
-          <Label>{t.work.highlights}</Label>
-          <ul className="mt-5 space-y-4 md:mt-6 md:space-y-5">
-            {project.highlights[lang].map((item) => (
-              <li key={item} className="border-l-2 border-signal-blue/50 pl-4 text-[0.9375rem] leading-relaxed text-ice-white/90 md:text-[1.0625rem]">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <BlockTitle>{t.work.highlights}</BlockTitle>
+          <Points items={project.highlights[lang]} />
         </section>
         <section data-reveal style={{ "--i": 1 } as CSSProperties}>
-          <Label>{project.school ? t.work.myPart : t.work.decisions}</Label>
-          <ul className="mt-5 space-y-4 md:mt-6 md:space-y-5">
-            {project.decisions[lang].map((item) => (
-              <li key={item} className="border-l-2 border-line pl-4 text-[0.9375rem] leading-relaxed md:text-[1.0625rem]">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <BlockTitle>{t.work.decisions}</BlockTitle>
+          <Points items={project.decisions[lang]} />
         </section>
       </div>
 
@@ -151,15 +146,15 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
         <section className="mt-20">
           {/* A beúszás csak a címen és a sziget csoportjain van, a nagyító ablak így nem kerül mozgó blokkba. */}
           <div data-reveal>
-            <Label>{t.work.screenshots}</Label>
-            {project.screenshotNote && <p className="mt-2 text-sm text-slate">{project.screenshotNote[lang]}</p>}
+            <BlockTitle>{t.work.screenshots}</BlockTitle>
+            {project.screenshotNote && <p className="mt-2 text-sm text-muted">{project.screenshotNote[lang]}</p>}
           </div>
           <div className="mt-6 md:mt-8">{gallery}</div>
         </section>
       )}
 
       <section data-reveal className="mt-20">
-        <Label>{t.work.stack}</Label>
+        <BlockTitle>{t.work.stack}</BlockTitle>
         <ul className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <TechChip key={tag} name={tag} />
@@ -167,14 +162,14 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
         </ul>
       </section>
 
-      <footer className="mt-20 flex flex-col-reverse gap-10 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-20 flex flex-col-reverse gap-10 sm:flex-row sm:items-center sm:justify-between">
         <a href={`${home}#kapcsolat`} className={buttonSecondary}>
           {t.work.discuss}
         </a>
         {next ? (
           <a href={paths(lang).project(next.slug)} className="group text-right sm:ml-auto">
-            <span className="block font-mono text-xs tracking-[0.08em] text-slate uppercase">{t.work.next}</span>
-            <span className="mt-1 inline-flex items-center gap-2 text-lg font-semibold text-ice-white transition-colors group-hover:text-signal-blue">
+            <span className="block text-sm text-muted">{t.work.next}</span>
+            <span className="mt-1 inline-flex items-center gap-2 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
               {next.title}
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 →
@@ -182,8 +177,8 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
             </span>
           </a>
         ) : (
-          <a href={list.href} className={`${buttonPrimary} sm:ml-auto`}>
-            {list.label}
+          <a href={end.href} className={`${buttonPrimary} sm:ml-auto`}>
+            {end.label}
           </a>
         )}
       </footer>
