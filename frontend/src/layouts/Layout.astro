@@ -93,6 +93,9 @@ const ogImage = abs(`/og-${lang}.png`);
         };
         apply();
         light.addEventListener("change", apply);
+        // A Vissza gombbal gyorsítótárból visszahozott oldal és a másik nyitott lap is átveszi az új választást.
+        addEventListener("pageshow", apply);
+        addEventListener("storage", apply);
       })();
     </script>
     <!-- A görgetési animáció csak akkor rejt el bármit, ha fut a JavaScript (index.css: .js [data-reveal]). -->

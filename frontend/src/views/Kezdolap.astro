@@ -1,8 +1,8 @@
 ---
 /**
  * Kezdőlap mindkét nyelvre (pages/index.astro és pages/en/index.astro adja a nyelvet):
- * Hero, Automatizálás, Munkák, Rólam, Stack, Kapcsolat. Csak a kapcsolati űrlap React-sziget,
- * és az is csak akkor töltődik be, amikor a látogató odagörget (client:visible).
+ * Hero, Automatizálás, Munkák, Rólam, Stack, Kapcsolat. React-sziget csak az, amihez a látogató hozzányúl (a hét
+ * csúszkája, a mini admin, a kapcsolati űrlap), és az is csak akkor töltődik be, amikor odagörget (client:visible).
  * Itt készül a kezdőlap strukturált adata is (JSON-LD: személy, weboldal, profilok).
  */
 import Layout from "../layouts/Layout.astro";
@@ -12,7 +12,9 @@ import { Kapcsolat } from "../sections/Kapcsolat.tsx";
 import { Munkak } from "../sections/Munkak.tsx";
 import { Rolam } from "../sections/Rolam.tsx";
 import { Stack } from "../sections/Stack.tsx";
+import { ApprovalDemo } from "../components/ui/ApprovalDemo.tsx";
 import { ContactForm } from "../components/ui/ContactForm.tsx";
+import { WeekPlanner } from "../components/ui/WeekPlanner.tsx";
 import { allProjects } from "../content/projects.ts";
 import { pickForHome } from "../utils/featured.ts";
 import { profileJsonLd } from "../content/site.ts";
@@ -35,9 +37,13 @@ const jsonLd = profileJsonLd(lang, site, new URL(Astro.url.pathname, site).href,
   jsonLd={jsonLd}
 >
   <Hero lang={lang} />
-  <Automatizalas lang={lang} />
+  <Automatizalas lang={lang}>
+    <WeekPlanner client:visible lang={lang} />
+  </Automatizalas>
   <Munkak lang={lang} projects={pickForHome(projects)} total={projects.length} />
-  <Rolam lang={lang} />
+  <Rolam lang={lang}>
+    <ApprovalDemo client:visible lang={lang} />
+  </Rolam>
   <Stack lang={lang} />
   <Kapcsolat lang={lang}>
     <ContactForm client:visible lang={lang} />

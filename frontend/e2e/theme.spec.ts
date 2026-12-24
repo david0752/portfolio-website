@@ -10,7 +10,7 @@ const LIGHT = "rgb(248, 249, 252)";
 async function openToggle(page: Page) {
   await page.waitForSelector('astro-island[component-url*="/Navbar."]:not([ssr])', { state: "attached" });
   if ((page.viewportSize()?.width ?? 0) < 1024) await page.getByRole("button", { name: "Menü megnyitása" }).click();
-  return page.getByRole("button", { name: "Világos vagy sötét téma" });
+  return page.getByRole("button", { name: /^Váltás (világos|sötét) témára$/ });
 }
 
 test("az eszköz beállítását követi, menet közben is", async ({ page }) => {
@@ -32,6 +32,29 @@ test("a gomb átváltja, a választás újratöltés és oldalváltás után is 
   expect(await theme(page)).toBe("dark");
   await page.goto("/en/work/kunmadaras-drift/");
   expect(await theme(page)).toBe("dark");
+});
+
+test("a másik nyitott lap és a Vissza gombbal visszahozott oldal is átveszi a választást", async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const other = await context.newPage();
+  await other.emulateMedia({ colorScheme: "dark" });
+  await other.goto("/adatvedelem/");
+  await (await openToggle(other)).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  // A Playwright kikapcsolja a böngésző visszalépési gyorsítótárát, ezért a visszatérés eseményét a teszt adja ki.
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "dark";
+    dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+  });
+  expect(await theme(page)).toBe("light");
+});
+
+test("világos témában a projektkártya fókuszkerete is az oldal színéhez igazodik", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const ring = await page.locator("a.project-card").first().evaluate((element) => getComputedStyle(element).getPropertyValue("--focus-ring").trim());
+  expect(ring).toBe("#08708c");
 });
 
 test("a téma az oldal saját scriptjei nélkül is a helyén van", async ({ page }) => {

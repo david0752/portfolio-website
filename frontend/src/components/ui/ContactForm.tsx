@@ -183,7 +183,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
           <p className="mt-5 rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-ink">{status.text}</p>
         )}
         {status.kind === "error" && (
-          <p role="alert" className="mt-5 rounded-lg border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-ink">
+          <p role="alert" className="mt-5 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-sm text-ink">
             {status.text}
           </p>
         )}

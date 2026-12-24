@@ -118,7 +118,7 @@ export function Select<T extends string>({ label, value, options, placeholder, o
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={handleKeyDown}
         className={`mt-2 flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-neon ${
-          error ? "border-red-400/70" : open ? "border-accent" : "border-line lg:hover:border-muted"
+          error ? "border-error" : open ? "border-accent" : "border-line lg:hover:border-muted"
         }`}
       >
         <span className={selected ? "text-ink" : "text-muted"}>{selected ? selected.label : placeholder}</span>
@@ -170,7 +170,7 @@ export function Select<T extends string>({ label, value, options, placeholder, o
       </ul>
 
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-sm text-red-300">
+        <p id={`${id}-error`} className="mt-2 text-sm text-error">
           {error}
         </p>
       )}

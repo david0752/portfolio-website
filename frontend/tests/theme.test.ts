@@ -39,15 +39,14 @@ describe("témák", () => {
     const color = THEMES[theme];
 
     it(`${theme}: minden szövegszín legalább 4.5:1 minden háttéren`, () => {
-      for (const text of ["ink", "body", "muted", "accent"]) {
+      for (const text of ["ink", "body", "muted", "accent", "neon", "error"]) {
         for (const ground of ["page", "band", "card"]) expect(contrast(color[text], color[ground]), `${text} / ${ground}`).toBeGreaterThanOrEqual(4.5);
       }
       expect(contrast(color.ink, color["card-hi"])).toBeGreaterThanOrEqual(4.5);
     });
 
-    it(`${theme}: a gomb felirata és a fókuszkeret olvasható`, () => {
+    it(`${theme}: a gomb felirata olvasható`, () => {
       for (const ground of ["accent", "accent-hover", "accent-pressed"]) expect(contrast(color["on-accent"], color[ground]), ground).toBeGreaterThanOrEqual(4.5);
-      for (const ground of ["page", "band", "card"]) expect(contrast(color.neon, color[ground]), ground).toBeGreaterThanOrEqual(3);
     });
 
     it(`${theme}: a böngészősáv színe az oldal háttere`, () => {

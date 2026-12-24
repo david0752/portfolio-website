@@ -1,6 +1,6 @@
 /**
  * Az oldal nyelvei (magyar, angol) és az útvonalaik. A nyelvet az URL adja: magyar a gyökérben (/),
- * angol az /en/ alatt, így mindkét nyelv külön, indexelhető oldal. Semmit nem tárolunk a böngészőben.
+ * angol az /en/ alatt, így mindkét nyelv külön, indexelhető oldal. A nyelvet nem tároljuk a böngészőben.
  *
  *   const t = messages(lang);   const p = paths(lang);   <a href={p.privacy}>
  */

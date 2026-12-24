@@ -29,11 +29,14 @@
   --accent-pressed: #4485f0;
   --on-accent: #070b14;
   --neon: #4de3ff;
+  --error: #fca5a5;
   color-scheme: dark;
 }
 
 :root {
   @apply always-dark;
+  /* A fókuszkeret az elemen kívülre kerül, ezért always-dark elemnél is az oldal témájának színét kapja (itt értékelődik ki). */
+  --focus-ring: var(--neon);
 }
 
 :root[data-theme="light"] {
@@ -49,7 +52,8 @@
   --accent-hover: #1549ab;
   --accent-pressed: #103a89;
   --on-accent: #ffffff;
-  --neon: #0a7f9e;
+  --neon: #08708c;
+  --error: #b42318;
   color-scheme: light;
 }
 
@@ -70,6 +74,7 @@
   --color-accent-pressed: var(--accent-pressed);
   --color-on-accent: var(--on-accent);
   --color-neon: var(--neon);
+  --color-error: var(--error);
 }
 
 @theme {
@@ -138,7 +143,7 @@
 
   /* Neon szabály 3: billentyűzetes fókusz. */
   :focus-visible {
-    outline: 2px solid var(--neon);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -239,33 +244,6 @@
   opacity: 1;
 }
 
-/*
- * Kártyák egérkövető fénye (Rólam, Stack): halvány kék kör a háttérben ott, ahol az egér van (--mx, --my a
- * scripts/pointer.ts-ből). Az isolation + z-index: -1 a szöveg alá, de a kártya háttere fölé teszi.
- */
-@media (min-width: 1024px) {
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
-    opacity: 0;
-    transition: opacity 400ms var(--ease-out-soft);
-  }
-
-  .spotlight:hover::before {
-    opacity: 1;
-  }
-}
-
 /* Technológia-logók (ui/TechChip.tsx): a márkaszín témánkénti változata. */
 .tech-logo {
   fill: var(--on-dark);
@@ -273,6 +251,55 @@
 
 [data-theme="light"] .tech-logo {
   fill: var(--on-light);
+}
+
+/*
+ * A kipróbálható hét csúszkája (ui/WeekPlanner.tsx). Két oldalt fél fogantyúnyival túlnyúlik, így a fogantyú közepe pontosan
+ * az oszlopok határán áll meg. A --done a kész napok aránya: addig a sáv kék.
+ */
+.week-slider {
+  --thumb: 28px;
+  --track: linear-gradient(var(--accent), var(--accent)) no-repeat calc(var(--thumb) / 2) 50% / calc((100% - var(--thumb)) * var(--done)) 4px,
+    linear-gradient(var(--line), var(--line)) no-repeat 50% 50% / calc(100% - var(--thumb)) 4px;
+  appearance: none;
+  display: block;
+  width: calc(100% + var(--thumb));
+  height: 44px;
+  margin-inline: calc(var(--thumb) / -2);
+  background: var(--track);
+  cursor: ew-resize;
+  /* Függőleges húzásnál az oldal görög (az értéket ilyenkor a WeekPlanner visszaállítja). */
+  touch-action: pan-y;
+}
+
+.week-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.week-slider::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.week-slider:focus-visible {
+  outline: none;
+}
+
+.week-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.week-slider:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 /* Neon szabály 4: projektkártya hover (csak nagy képernyőn). */

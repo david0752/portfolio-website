@@ -24,10 +24,10 @@ export const PROFILES = [
 // A Stack blokk csoportjai; a strukturált adat „knowsAbout” mezője is ebből készül.
 // Csak olyan technológia szerepelhet itt, amit a fejlesztő a saját projektjeiben tényleg használ.
 export const STACK = {
-  languages: ["TypeScript", "JavaScript", "Python", "HTML", "CSS"],
+  languages: ["TypeScript", "JavaScript", "Python", "Rust", "HTML", "CSS"],
   frontend: ["React", "Astro", "Tailwind CSS", "Vite"],
   backend: ["Node.js", "Express", "REST API"],
-  ops: ["PostgreSQL", "MySQL", "Linux VPS", "nginx", "Cloudflare"],
+  ops: ["PostgreSQL", "MySQL", "SQLite", "Docker", "Linux VPS", "nginx", "Cloudflare"],
   tools: ["Git", "GitHub", "Vitest"],
   ai: ["Claude", "ChatGPT"],
 } as const;

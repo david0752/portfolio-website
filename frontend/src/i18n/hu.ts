@@ -13,6 +13,9 @@ export const hu = {
     closeMenu: "Menü bezárása",
     language: "Nyelv",
     theme: "Világos vagy sötét téma",
+    // A témagomb képernyőolvasónak: mire vált.
+    toLight: "Váltás világos témára",
+    toDark: "Váltás sötét témára",
     home: "Főoldal",
     // Jobb alsó „vissza a tetejére” gomb (Navbar.tsx).
     backToTop: "Vissza az oldal tetejére",
@@ -35,26 +38,51 @@ export const hu = {
     eyebrow: "automatizálás",
     title: "Amit minden héten kézzel csinálsz, azt rábízhatod a gépre.",
     lead: "Megkeresem a munkádban az ismétlődő lépéseket, és olyan rendszert építek, amely elvégzi őket helyetted.",
-    benefitsTitle: "Mit nyersz vele",
-    // A sorrend egyezik az Automatizalas.tsx BENEFIT_ICONS-ával (óra, pipa, villám).
-    benefits: [
-      { title: "Több szabad idő", text: "A rutinfeladatokat a rendszer végzi, te arra figyelsz, ami tényleg rád tartozik." },
-      { title: "Kevesebb hiba", text: "Nincs elgépelt adat, elfelejtett válasz vagy kimaradt lépés." },
-      { title: "Azonnali válasz", text: "Az ügyfeled akkor is rögtön választ kap, amikor te éppen nem érsz rá." },
-    ],
-    examplesTitle: "Amit automatizálni lehet",
-    // A példakártyák két sorának címkéje (mi van most, és mi lesz belőle).
-    before: "eddig",
-    after: "automatizálva",
+    // Kipróbálható hét (ui/WeekPlanner.tsx): a csúszka felirata, állapota, és naponként a kézi feladat meg az, ami helyette történik.
+    weekLabel: "Húzd végig a héten",
+    weekStatus: (days: number, all: number) => (days === 0 ? "Most minden kézzel megy" : days === all ? "Az egész hét magától megy" : `${days} nap már magától megy`),
     // Az „e‑mail” nem törő kötőjellel (U+2011), hogy a sor ne a kötőjelnél törjön.
-    // A sorrend egyezik az Automatizalas.tsx EXAMPLE_ICONS-ával (naptár, levél, adatbázis, dokumentum, grafikon, lánc).
-    examples: [
-      { title: "Foglalás és jelentkezés", before: "Időpontok egyeztetése telefonon és e‑mailben", after: "Online foglalás, automatikus visszaigazolással és emlékeztetővel" },
-      { title: "Ügyfélpostázás", before: "Ugyanazt a választ írod meg újra és újra", after: "Sablonból készülő levelek, mindig a megfelelő pillanatban" },
-      { title: "Adatrögzítés", before: "Űrlapok, rendelések kimásolása táblázatba", after: "Az adat magától a helyére kerül, elírás nélkül" },
-      { title: "Ajánlatok és dokumentumok", before: "Ajánlatok, igazolások összeállítása egyenként", after: "Kész PDF egy kattintással, a meglévő adatokból" },
-      { title: "Kimutatások", before: "Heti összesítő, kézzel összeadva", after: "Kész riport a postafiókodban minden hétfő reggel" },
-      { title: "Rendszerek összekötése", before: "Ugyanaz az adat több helyen, mindenhol külön frissítve", after: "Egy helyen módosítod, mindenhol frissül" },
+    week: [
+      {
+        name: "Hétfő",
+        gain: "Több szabad idő",
+        tasks: [
+          { byHand: "Heti összesítő, kézzel összeadva", automated: "Kész riport a postafiókodban reggelre" },
+          { byHand: "Időpontok egyeztetése telefonon", automated: "Online foglalás, emlékeztetővel" },
+        ],
+      },
+      {
+        name: "Kedd",
+        gain: "Kevesebb hiba",
+        tasks: [
+          { byHand: "Rendelések kimásolása táblázatba", automated: "Az adat magától a helyére kerül" },
+          { byHand: "Ugyanaz a válasz, megint", automated: "Sablonból készülő levelek" },
+        ],
+      },
+      {
+        name: "Szerda",
+        gain: "Azonnali válasz",
+        tasks: [
+          { byHand: "Ajánlatok összeállítása egyenként", automated: "Kész PDF egy kattintással" },
+          { byHand: "Időpontok egyeztetése e‑mailben", automated: "Automatikus visszaigazolás" },
+        ],
+      },
+      {
+        name: "Csütörtök",
+        gain: "Több szabad idő",
+        tasks: [
+          { byHand: "Ugyanaz az adat több helyen, külön frissítve", automated: "Egy helyen módosítod, mindenhol frissül" },
+          { byHand: "Ugyanaz a válasz, megint", automated: "Sablonból készülő levelek" },
+        ],
+      },
+      {
+        name: "Péntek",
+        gain: "Kevesebb hiba",
+        tasks: [
+          { byHand: "Igazolások kiállítása egyenként", automated: "Kész PDF a meglévő adatokból" },
+          { byHand: "Űrlapok kimásolása táblázatba", automated: "Az adat magától a helyére kerül" },
+        ],
+      },
     ],
     ctaLead: "Van egy feladatod, amit legszívesebben letennél?",
     cta: "Írd meg, mit automatizálnál",
@@ -119,7 +147,35 @@ export const hu = {
       "Szántó Dávid vagyok, Tiszasasról. A fejlesztésben az automatizálás vonz a legjobban: olyan megoldásokat szeretek építeni, amelyek leegyszerűsítik mások munkáját.",
       "Motivál a problémák megoldása, és nyitottan, kíváncsian fordulok az új lehetőségek felé.",
     ],
-    valuesTitle: "Amire figyelek",
+    // Egy jelentkezés tíz kézi lépése (Rolam.tsx), mellette ugyanez a kipróbálható mini adminban (ui/ApprovalDemo.tsx).
+    stepsTitle: "Egy jelentkezés kézzel: tíz lépés",
+    steps: [
+      "Megnyitod a levelet",
+      "Kimásolod a nevet",
+      "Kimásolod a telefonszámot",
+      "Beírod a táblázatba",
+      "Megszámolod, van-e még hely",
+      "Kikeresed a díjat",
+      "Megírod a választ",
+      "Bemásolod az utalási adatokat",
+      "Elküldöd",
+      "Feljegyzed, hogy elküldted",
+    ],
+    demo: {
+      title: "Ugyanez egy jó adminban: két kattintás",
+      applicant: "Gipsz Jakab jelentkezése",
+      places: (free: number, all: number) => `${free} szabad hely a ${all}-ből`,
+      details: "Név, telefonszám, kategória és díj a helyén, mert a jelentkező maga töltötte ki.",
+      accept: "Elfogadom",
+      reject: "Elutasítom",
+      again: "Újra",
+      result: {
+        waiting: "Megnyitod, eldöntöd, a többit a rendszer intézi.",
+        accepted: "Kész. A visszaigazolás az utalási adatokkal már el is ment, a létszám frissült.",
+        rejected: "Kész. A jelentkező levelet kapott a döntésről, a hely szabad maradt.",
+      },
+      note: "Mintaadatok. Próbáld ki a gombokat.",
+    },
     // A sorrend egyezik a Rolam.tsx ikonjaival (kód, pajzs, kijelzők).
     values: [
       { title: "Tiszta kód", text: "Rendezett, érthető, felesleges bonyolítás nélkül." },
@@ -188,7 +244,7 @@ export const hu = {
   descriptions: {
     home: "Szántó Dávid szoftverfejlesztő: weboldalak és webes rendszerek a tervtől az élesítésig, React és Node.js alapon, könnyen kezelhető adminfelülettel.",
     privacy: "Hogyan kezelem a kapcsolati űrlapon megadott adatokat.",
-    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és webes rendszerek, a tervtől az élesítésig.",
+    projects: "Szántó Dávid összes projektje: ügyfeleknek készült weboldalak és webes rendszerek, képernyőképekkel és technikai döntésekkel.",
   },
   pageTitles: {
     // Legfeljebb kb. 60 karakter, különben a Google levágja.

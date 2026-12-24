@@ -114,12 +114,11 @@ export function Navbar({ lang, alternates }: Props) {
     </div>
   );
 
-  // Témaváltó: az ikont a CSS választja (light:), így a hidratálás előtt is a helyes látszik.
+  // Témaváltó: az ikont és a nevét a CSS választja (light:), így a hidratálás előtt is a helyes látszik.
   const themeToggle = (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={t.nav.theme}
       title={t.nav.theme}
       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-page/70 text-body backdrop-blur-md transition-colors lg:hover:border-accent lg:hover:text-ink"
     >
@@ -130,13 +129,15 @@ export function Navbar({ lang, alternates }: Props) {
         </g>
         <path className="hidden light:block" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
       </svg>
+      <span className="sr-only light:hidden">{t.nav.toLight}</span>
+      <span className="sr-only hidden light:block">{t.nav.toDark}</span>
     </button>
   );
 
   return (
     <>
     <header
-      // Nagy képernyőn az oldal tetején átlátszó a sáv (csak a középső pirula látszik), görgetés után sötét hátteret
+      // Nagy képernyőn az oldal tetején átlátszó a sáv (csak a középső pirula látszik), görgetés után hátteret
       // kap, hogy a logó és a nyelvváltó ne lógjon a tartalom fölé.
       className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
         scrolled || open
