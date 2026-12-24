@@ -54,7 +54,7 @@ export function Automatizalas({ lang }: { lang: Lang }) {
   const t = messages(lang).automation;
 
   return (
-    <section id="automatizalas" className="border-t border-line bg-deep-navy">
+    <section id="automatizalas" className="border-t border-line bg-band">
       <div className="mx-auto max-w-280 px-5 py-18 md:px-8 md:py-24 xl:px-0">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
@@ -62,12 +62,12 @@ export function Automatizalas({ lang }: { lang: Lang }) {
           </div>
 
           <div className="lg:col-span-5">
-            <h3 className="font-mono text-sm text-slate">{t.benefitsTitle}</h3>
+            <h3 className="font-mono text-sm text-muted">{t.benefitsTitle}</h3>
             <ul className="mt-4 border-b border-line">
               {t.benefits.map((benefit, index) => (
                 <li key={benefit.title} data-reveal style={{ "--i": index } as CSSProperties} className="border-t border-line py-4">
                   <p className="flex items-center gap-3 text-lg leading-tight font-semibold">
-                    <Icon className="h-5 w-5 shrink-0 text-signal-blue">{BENEFIT_ICONS[index]}</Icon>
+                    <Icon className="h-5 w-5 shrink-0 text-accent">{BENEFIT_ICONS[index]}</Icon>
                     {benefit.title}
                   </p>
                   <p className="mt-1.5 pl-8 text-[0.9375rem] leading-relaxed">{benefit.text}</p>
@@ -77,17 +77,17 @@ export function Automatizalas({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <h3 className="mt-14 font-mono text-sm text-slate md:mt-16">{t.examplesTitle}</h3>
+        <h3 className="mt-14 font-mono text-sm text-muted md:mt-16">{t.examplesTitle}</h3>
         <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {t.examples.map((example, index) => (
             <li
               key={example.title}
               data-reveal
               style={{ "--i": index % 3 } as CSSProperties}
-              className="flex flex-col rounded-[14px] border border-line bg-card-navy p-5 md:p-6"
+              className="flex flex-col rounded-[14px] border border-line bg-card p-5 md:p-6"
             >
               <p className="flex items-center gap-3 text-lg leading-tight font-semibold">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-signal-blue/10 text-signal-blue">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
                   <Icon className="h-5 w-5">{EXAMPLE_ICONS[index]}</Icon>
                 </span>
                 {example.title}
@@ -95,25 +95,25 @@ export function Automatizalas({ lang }: { lang: Lang }) {
               {/* Mi megy most kézzel, és mi lesz belőle: a régi halványan, az új hangsúlyosan. */}
               <dl className="mt-5 space-y-3 text-[0.9375rem] leading-relaxed">
                 <div>
-                  <dt className="font-mono text-xs font-medium tracking-[0.08em] text-slate uppercase">{t.before}</dt>
-                  <dd className="mt-1 text-slate">{example.before}</dd>
+                  <dt className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">{t.before}</dt>
+                  <dd className="mt-1 text-muted">{example.before}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs font-medium tracking-[0.08em] text-signal-blue uppercase">
+                  <dt className="font-mono text-xs font-medium tracking-[0.08em] text-accent uppercase">
                     <span aria-hidden="true">→ </span>
                     {t.after}
                   </dt>
-                  <dd className="mt-1 text-ice-white">{example.after}</dd>
+                  <dd className="mt-1 text-ink">{example.after}</dd>
                 </div>
               </dl>
             </li>
           ))}
         </ul>
 
-        <p data-reveal className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-mist">
+        <p data-reveal className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-body">
           {t.ctaLead}
           {/* Csak a szöveg kap aláhúzást (a nyíl nem), különben a köztük lévő rés aláhúzatlan foltként látszik. */}
-          <a href="#kapcsolat" className="group inline-flex items-center gap-2 font-medium text-signal-blue">
+          <a href="#kapcsolat" className="group inline-flex items-center gap-2 font-medium text-accent">
             <span className="underline-offset-4 lg:group-hover:underline">{t.cta}</span>
             <span aria-hidden="true" className="transition-transform lg:group-hover:translate-x-0.5">
               →

@@ -1,7 +1,7 @@
 /**
  * Felső navigáció. Nagy képernyőn három rész: balra a logó (kezdőlap link), középen egy lebegő „pirula” a
  * Főoldal linkkel és a kezdőlap blokkjaira mutató horgonyokkal (az éppen látható blokk kiemelve), jobbra
- * nyelvválasztó és „Írj nekem” link. Mobilon (lg alatt) hamburger menü, teljes szélességű panellel.
+ * témaváltó, nyelvválasztó és „Írj nekem” link. Mobilon (lg alatt) hamburger menü, teljes szélességű panellel.
  * Ide tartozik a jobb alsó „vissza a tetejére” gomb is (egy képernyőnyi görgetés után jelenik meg), mert ugyanazt
  * a görgetésfigyelőt használja.
  * React-sziget (client:load a Layout.astro-ban). A nyelvváltó sima link ugyanannak az oldalnak a másik
@@ -12,6 +12,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 
 import { LANGUAGES, messages, paths, type Lang } from "../../i18n/index.ts";
 import { OWNER } from "../../content/site.ts";
+import { toggleTheme } from "../../utils/theme.ts";
 import { buttonPrimary } from "../ui/Button.tsx";
 import { Logo } from "../ui/Logo.tsx";
 
@@ -94,7 +95,7 @@ export function Navbar({ lang, alternates }: Props) {
   }, [home, farDown, active]);
 
   const languageSwitch = (
-    <div role="group" aria-label={t.nav.language} className="flex rounded-full border border-line bg-midnight/70 p-0.5 font-mono text-xs backdrop-blur-md">
+    <div role="group" aria-label={t.nav.language} className="flex rounded-full border border-line bg-page/70 p-0.5 font-mono text-xs backdrop-blur-md">
       {LANGUAGES.map((item) => (
         <a
           key={item.code}
@@ -104,13 +105,32 @@ export function Navbar({ lang, alternates }: Props) {
           aria-current={lang === item.code ? "page" : undefined}
           title={item.name}
           className={`rounded-full px-2.5 py-1.5 transition-colors ${
-            lang === item.code ? "bg-card-navy-hi text-ice-white" : "text-slate lg:hover:text-ice-white"
+            lang === item.code ? "bg-card-hi text-ink" : "text-muted lg:hover:text-ink"
           }`}
         >
           {item.short}
         </a>
       ))}
     </div>
+  );
+
+  // Témaváltó: az ikont a CSS választja (light:), így a hidratálás előtt is a helyes látszik.
+  const themeToggle = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={t.nav.theme}
+      title={t.nav.theme}
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-page/70 text-body backdrop-blur-md transition-colors lg:hover:border-accent lg:hover:text-ink"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <g className="light:hidden">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" />
+        </g>
+        <path className="hidden light:block" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+      </svg>
+    </button>
   );
 
   return (
@@ -120,8 +140,8 @@ export function Navbar({ lang, alternates }: Props) {
       // kap, hogy a logó és a nyelvváltó ne lógjon a tartalom fölé.
       className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
         scrolled || open
-          ? "border-line bg-midnight/85 backdrop-blur-md"
-          : "border-transparent bg-midnight/60 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none"
+          ? "border-line bg-page/85 backdrop-blur-md"
+          : "border-transparent bg-page/60 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none"
       }`}
     >
       {/* Nagy képernyőn három oszlop: a pirula középen, amíg elfér; a szélső oszlopok nem lehetnek keskenyebbek a
@@ -140,7 +160,7 @@ export function Navbar({ lang, alternates }: Props) {
         {/* Középső pirula: görgetés után kap erősebb hátteret, hogy a tartalom fölött is olvasható legyen. */}
         <ul
           className={`hidden items-center gap-1 rounded-full border p-1.5 text-[0.9375rem] backdrop-blur-md transition-colors duration-200 lg:flex ${
-            scrolled ? "border-line bg-midnight/85" : "border-line/70 bg-midnight/50"
+            scrolled ? "border-line bg-page/85" : "border-line/70 bg-page/50"
           }`}
         >
           <li>
@@ -149,7 +169,7 @@ export function Navbar({ lang, alternates }: Props) {
               onClick={goHome}
               aria-current={onHomeTop ? "true" : undefined}
               className={`block rounded-full px-3 py-2 transition-colors duration-200 ${
-                onHomeTop ? "bg-card-navy-hi text-ice-white" : "text-mist hover:text-ice-white"
+                onHomeTop ? "bg-card-hi text-ink" : "text-body hover:text-ink"
               }`}
             >
               {t.nav.home}
@@ -161,7 +181,7 @@ export function Navbar({ lang, alternates }: Props) {
                 href={`${home}#${id}`}
                 aria-current={active === id ? "true" : undefined}
                 className={`block rounded-full px-3 py-2 transition-colors duration-200 ${
-                  active === id ? "bg-card-navy-hi text-ice-white" : "text-mist hover:text-ice-white"
+                  active === id ? "bg-card-hi text-ink" : "text-body hover:text-ink"
                 }`}
               >
                 {labels[id]}
@@ -171,11 +191,12 @@ export function Navbar({ lang, alternates }: Props) {
         </ul>
 
         <div className="hidden items-center gap-3 justify-self-end lg:flex">
+          {themeToggle}
           {languageSwitch}
           <a
             href={`${home}#kapcsolat`}
             // 1024–1279 px között nem fér el a Főoldal menüpont mellett; ott a menü „Kapcsolat” pontja helyettesíti.
-            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-midnight/70 px-4 py-2 text-sm font-medium text-ice-white backdrop-blur-md transition-colors hover:border-signal-blue hover:text-signal-blue xl:inline-flex"
+            className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-page/70 px-4 py-2 text-sm font-medium text-ink backdrop-blur-md transition-colors hover:border-accent hover:text-accent xl:inline-flex"
           >
             {t.nav.cta}
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
@@ -186,7 +207,7 @@ export function Navbar({ lang, alternates }: Props) {
 
         <button
           type="button"
-          className="-mr-2 flex h-10 w-10 items-center justify-center justify-self-end rounded-lg text-ice-white lg:hidden"
+          className="-mr-2 flex h-10 w-10 items-center justify-center justify-self-end rounded-lg text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -202,7 +223,7 @@ export function Navbar({ lang, alternates }: Props) {
         <div id="mobile-menu" className="border-t border-line px-5 pt-4 pb-8 md:px-8 lg:hidden">
           <ul className="flex flex-col">
             <li>
-              <a href={home} onClick={goHome} className="block border-b border-line py-4 text-center text-lg text-ice-white">
+              <a href={home} onClick={goHome} className="block border-b border-line py-4 text-center text-lg text-ink">
                 {t.nav.home}
               </a>
             </li>
@@ -211,7 +232,7 @@ export function Navbar({ lang, alternates }: Props) {
                 <a
                   href={`${home}#${id}`}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-line py-4 text-center text-lg text-ice-white"
+                  className="block border-b border-line py-4 text-center text-lg text-ink"
                 >
                   {labels[id]}
                 </a>
@@ -219,7 +240,10 @@ export function Navbar({ lang, alternates }: Props) {
             ))}
           </ul>
           <div className="mt-6 flex flex-col items-center gap-5">
-            {languageSwitch}
+            <div className="flex items-center gap-3">
+              {languageSwitch}
+              {themeToggle}
+            </div>
             <a href={`${home}#kapcsolat`} onClick={() => setOpen(false)} className={`${buttonPrimary} w-full`}>
               {t.nav.cta}
             </a>
@@ -236,7 +260,7 @@ export function Navbar({ lang, alternates }: Props) {
       aria-label={t.nav.backToTop}
       title={t.nav.backToTop}
       onClick={() => window.scrollTo({ top: 0 })}
-      className={`fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card-navy/90 text-ice-white shadow-lg backdrop-blur-md transition-[opacity,transform,visibility,border-color,color] duration-300 motion-reduce:transition-none md:right-8 md:bottom-8 lg:hover:border-signal-blue lg:hover:text-signal-blue ${
+      className={`fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/90 text-ink shadow-lg backdrop-blur-md transition-[opacity,transform,visibility,border-color,color] duration-300 motion-reduce:transition-none md:right-8 md:bottom-8 lg:hover:border-accent lg:hover:text-accent ${
         farDown ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
       }`}
     >

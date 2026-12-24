@@ -14,10 +14,10 @@ import type { Lang } from "../../i18n/index.ts";
 // Egy sor színezett darabokból áll: [szín osztály, szöveg].
 type Token = [className: string, text: string];
 
-const KEY = "text-ice-white";
-const STR = "text-signal-blue";
-const DIM = "text-slate";
-const KW = "text-neon-cyan";
+const KEY = "text-ink";
+const STR = "text-accent";
+const DIM = "text-muted";
+const KW = "text-neon";
 
 const COPY = {
   hu: { role: "szoftverfejlesztő", builds: ["weboldalak", "webes rendszerek"], file: "szanto-david.ts" },
@@ -57,9 +57,9 @@ export function CodeWindow({ lang }: { lang: Lang }) {
   let typed = 0;
 
   return (
-    <figure className="overflow-hidden rounded-[14px] border border-line bg-deep-navy/80 backdrop-blur-sm">
-      <figcaption className="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-xs text-slate">
-        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal-blue" />
+    <figure className="overflow-hidden rounded-[14px] border border-line bg-band/80 backdrop-blur-sm">
+      <figcaption className="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-xs text-muted">
+        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
         {COPY[lang].file}
       </figcaption>
       <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-[1.75]">
@@ -71,7 +71,7 @@ export function CodeWindow({ lang }: { lang: Lang }) {
 
             return (
               <span key={index} className="contents">
-                <span aria-hidden="true" className="text-right text-slate/50 select-none">
+                <span aria-hidden="true" className="text-right text-muted/50 select-none">
                   {index + 1}
                 </span>
                 <span className="type-line" style={{ "--n": length, "--d": `${delay}ms` } as CSSProperties}>

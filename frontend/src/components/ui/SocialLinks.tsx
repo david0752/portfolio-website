@@ -41,7 +41,7 @@ export function SocialLinks({ withLabels = false }: { withLabels?: boolean }) {
             target="_blank"
             rel="me noopener noreferrer"
             aria-label={withLabels ? undefined : profile.label}
-            className="inline-flex items-center gap-2 text-mist transition-colors hover:text-signal-blue"
+            className="inline-flex items-center gap-2 text-body transition-colors hover:text-accent"
           >
             <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               {ICONS[profile.id]}

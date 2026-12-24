@@ -101,7 +101,7 @@ export function Select<T extends string>({ label, value, options, placeholder, o
 
   return (
     <div ref={rootRef} className="relative">
-      <span id={`${id}-label`} className="block text-sm font-medium text-ice-white">
+      <span id={`${id}-label`} className="block text-sm font-medium text-ink">
         {label}
       </span>
       <button
@@ -117,13 +117,13 @@ export function Select<T extends string>({ label, value, options, placeholder, o
         aria-describedby={error ? `${id}-error` : undefined}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={handleKeyDown}
-        className={`mt-2 flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border bg-card-navy px-4 py-3 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-neon-cyan ${
-          error ? "border-red-400/70" : open ? "border-signal-blue" : "border-line lg:hover:border-slate"
+        className={`mt-2 flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 text-left transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-neon ${
+          error ? "border-red-400/70" : open ? "border-accent" : "border-line lg:hover:border-muted"
         }`}
       >
-        <span className={selected ? "text-ice-white" : "text-slate"}>{selected ? selected.label : placeholder}</span>
+        <span className={selected ? "text-ink" : "text-muted"}>{selected ? selected.label : placeholder}</span>
         <svg
-          className={`h-4 w-4 shrink-0 text-slate transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -141,7 +141,7 @@ export function Select<T extends string>({ label, value, options, placeholder, o
         role="listbox"
         aria-labelledby={`${id}-label`}
         hidden={!open}
-        className="absolute inset-x-0 z-20 mt-2 max-h-72 overflow-y-auto rounded-lg border border-line bg-card-navy p-1.5 shadow-xl shadow-black/40"
+        className="absolute inset-x-0 z-20 mt-2 max-h-72 overflow-y-auto rounded-lg border border-line bg-card p-1.5 shadow-xl shadow-black/40 light:shadow-black/10"
       >
         {options.map((option, index) => {
           const isSelected = option.value === value;
@@ -155,8 +155,8 @@ export function Select<T extends string>({ label, value, options, placeholder, o
               // pointerdown helyett click: így érintőképernyőn görgetéskor nem választ véletlenül.
               onClick={() => choose(index)}
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-[0.9375rem] ${
-                index === highlighted ? "bg-card-navy-hi" : ""
-              } ${isSelected ? "text-signal-blue" : index === highlighted ? "text-ice-white" : "text-mist"}`}
+                index === highlighted ? "bg-card-hi" : ""
+              } ${isSelected ? "text-accent" : index === highlighted ? "text-ink" : "text-body"}`}
             >
               {option.label}
               {isSelected && (

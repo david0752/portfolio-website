@@ -23,11 +23,11 @@ export function Rolam({ lang }: { lang: Lang }) {
   const t = messages(lang);
 
   return (
-    <section id="rolam" className="border-t border-line bg-deep-navy">
+    <section id="rolam" className="border-t border-line bg-band">
       <div className="mx-auto grid max-w-280 gap-12 px-5 py-18 md:px-8 md:py-24 lg:grid-cols-12 lg:gap-16 xl:px-0">
         <div className="lg:col-span-7">
           <SectionHeading eyebrow={t.about.eyebrow} title={t.about.title} />
-          <div data-reveal className="mt-6 max-w-2xl space-y-4 leading-relaxed text-mist">
+          <div data-reveal className="mt-6 max-w-2xl space-y-4 leading-relaxed text-body">
             {t.about.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -35,7 +35,7 @@ export function Rolam({ lang }: { lang: Lang }) {
         </div>
 
         <div className="lg:col-span-5">
-          <h3 className="font-mono text-sm text-slate">{t.about.valuesTitle}</h3>
+          <h3 className="font-mono text-sm text-muted">{t.about.valuesTitle}</h3>
           <ul className="mt-4 border-b border-line">
             {t.about.values.map((value, index) => (
               <li
@@ -44,9 +44,9 @@ export function Rolam({ lang }: { lang: Lang }) {
                 style={{ "--i": index } as CSSProperties}
                 className="group border-t border-line py-5"
               >
-                <p className="flex items-center gap-3 text-lg leading-tight font-semibold transition-colors duration-200 lg:group-hover:text-signal-blue">
+                <p className="flex items-center gap-3 text-lg leading-tight font-semibold transition-colors duration-200 lg:group-hover:text-accent">
                   <svg
-                    className="h-5 w-5 shrink-0 text-signal-blue"
+                    className="h-5 w-5 shrink-0 text-accent"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"

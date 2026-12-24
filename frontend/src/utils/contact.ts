@@ -1,5 +1,5 @@
 /**
- * A kapcsolati űrlap beküldése (POST /api/contact) és a mezőlimitek.
+ * Az elérhetőségek (e-mail, telefon), a kapcsolati űrlap beküldése (POST /api/contact) és a mezőlimitek.
  * A limitek csak a megjelenítéshez kellenek; a backend utils/validation.ts CONTACT_LIMITS a forrás, a kettő egyezzen.
  */
 
@@ -9,6 +9,10 @@ export const CONTACT_EMAIL = "szanto.david12@gmail.com";
 
 // A címre kattintva a Gmail levélíró ablaka nyílik meg (új lapon), nem a gép levelezőprogramja.
 export const CONTACT_GMAIL_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`;
+
+// Ahogy az oldalon látszik, és ahogy a telefon tárcsázza.
+export const CONTACT_PHONE = "+36 30 241 8545";
+export const CONTACT_PHONE_URL = `tel:${CONTACT_PHONE.replaceAll(" ", "")}`;
 
 // A megkeresés témái (azonosítók); a backend CONTACT_TOPICS-szal egyezzen. A feliratok az i18n-ben vannak.
 export const CONTACT_TOPICS = ["new-site", "existing-site", "web-app", "site-bug", "other"] as const;

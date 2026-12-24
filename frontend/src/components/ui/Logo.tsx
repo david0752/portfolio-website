@@ -11,11 +11,11 @@ export function Logo({ lang }: { lang: Lang }) {
   const [first, second] = OWNER.name[lang].split(" ");
 
   return (
-    <span className="inline-flex items-baseline text-[1.0625rem] font-semibold tracking-[-0.03em] text-ice-white">
+    <span className="inline-flex items-baseline text-[1.0625rem] font-semibold tracking-[-0.03em] text-ink">
       {first}
-      <span className="text-signal-blue">.</span>
+      <span className="text-accent">.</span>
       {second}
-      <span aria-hidden="true" className="logo-cursor ml-[0.08em] inline-block h-[0.12em] w-[0.5em] bg-neon-cyan" />
+      <span aria-hidden="true" className="logo-cursor ml-[0.08em] inline-block h-[0.12em] w-[0.5em] bg-neon" />
     </span>
   );
 }

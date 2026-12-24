@@ -12,6 +12,7 @@ export const hu = {
     openMenu: "Menü megnyitása",
     closeMenu: "Menü bezárása",
     language: "Nyelv",
+    theme: "Világos vagy sötét téma",
     home: "Főoldal",
     // Jobb alsó „vissza a tetejére” gomb (Navbar.tsx).
     backToTop: "Vissza az oldal tetejére",
@@ -143,6 +144,7 @@ export const hu = {
     title: "Van egy projekted?",
     lead: "Írd meg röviden, miben segíthetek. Általában egy-két munkanapon belül válaszolok.",
     emailLabel: "E-mail",
+    phoneLabel: "Telefon",
     // Másolás gomb a cím mellett (scripts/copy.ts).
     copy: "Másolás",
     copied: "Másolva",

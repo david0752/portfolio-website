@@ -15,7 +15,7 @@ export function Stack({ lang }: { lang: Lang }) {
   const groups = Object.keys(STACK) as (keyof typeof STACK)[];
 
   return (
-    <section id="stack" className="border-t border-line bg-deep-navy">
+    <section id="stack" className="border-t border-line">
       <div className="mx-auto max-w-280 px-5 py-18 md:px-8 md:py-24 xl:px-0">
         <SectionHeading eyebrow={t.stack.eyebrow} title={t.stack.title} />
 
@@ -27,7 +27,7 @@ export function Stack({ lang }: { lang: Lang }) {
               style={{ "--i": index } as CSSProperties}
               className="grid gap-3 border-t border-line py-5 md:grid-cols-[220px_1fr] md:items-center md:gap-6"
             >
-              <dt className="font-mono text-xs font-medium tracking-[0.08em] text-slate uppercase">{t.stack.groups[group]}</dt>
+              <dt className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">{t.stack.groups[group]}</dt>
               <dd>
                 <ul className="flex flex-wrap gap-2">
                   {STACK[group].map((item) => (

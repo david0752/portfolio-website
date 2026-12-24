@@ -21,11 +21,11 @@ interface Props {
 
 // Kerek ikongomb a nagyító ablakban (bezárás, nagyítás); a lapozó gomb ugyanez nagyobban, a kép sávjának szélén középen.
 const round =
-  "grid shrink-0 place-items-center rounded-full border text-ice-white transition-colors lg:hover:border-signal-blue/60";
-const control = `${round} h-11 w-11 border-line bg-deep-navy`;
+  "grid shrink-0 place-items-center rounded-full border text-ink transition-colors lg:hover:border-accent/60";
+const control = `${round} h-11 w-11 border-line bg-band`;
 // A lapozó gomb a sötét háttéren is azonnal látszódjon: világosabb kitöltés és keret, nagyobb nyíl. md-től a kép
 // sávjának szélén, függőlegesen középen; telefonon a kép alatti sorban.
-const nav = `${round} h-12 w-12 border-mist/40 bg-card-navy-hi md:absolute md:top-1/2 md:-translate-y-1/2`;
+const nav = `${round} h-12 w-12 border-body/40 bg-card-hi md:absolute md:top-1/2 md:-translate-y-1/2`;
 
 // Tabler vonalikonok (MIT), a gombok tartalma.
 function Icon({ children, className = "h-5 w-5" }: { children: ReactNode; className?: string }) {
@@ -93,7 +93,7 @@ export function Gallery({ shots, lang }: Props) {
           így a sáv közepe, és vele a két nyíl, a kép közepén marad. */}
       <p
         id={captionId}
-        className={`text-center text-sm leading-snug text-mist md:text-[0.9375rem] ${zoomed ? "md:absolute md:inset-x-0 md:top-full md:mt-2" : ""}`}
+        className={`text-center text-sm leading-snug text-body md:text-[0.9375rem] ${zoomed ? "md:absolute md:inset-x-0 md:top-full md:mt-2" : ""}`}
       >
         {shot.caption[lang]}
       </p>
@@ -110,12 +110,12 @@ export function Gallery({ shots, lang }: Props) {
       <div className="space-y-10 md:space-y-12">
         {groups.map((group, index) => (
           <div key={group.label} data-reveal style={{ "--i": index } as CSSProperties}>
-            <h3 className="font-mono text-xs font-normal tracking-[0.08em] text-slate uppercase">{group.label}</h3>
+            <h3 className="font-mono text-xs font-normal tracking-[0.08em] text-muted uppercase">{group.label}</h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 md:mt-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-8">
               {group.items.map((item, i) => (
                 <li key={item.src}>
                   <button type="button" aria-haspopup="dialog" onClick={() => open(group.start + i)} className="group block w-full text-left">
-                    <span className="block aspect-video overflow-hidden rounded-[14px] border border-line bg-deep-navy transition-colors lg:group-hover:border-signal-blue/60">
+                    <span className="block aspect-video overflow-hidden rounded-[14px] border border-line bg-band transition-colors lg:group-hover:border-accent/60">
                       <img
                         src={item.src}
                         srcSet={item.srcSet}
@@ -126,7 +126,7 @@ export function Gallery({ shots, lang }: Props) {
                         className="h-full w-full object-cover object-top-left transition-transform duration-500 ease-out-soft lg:group-hover:scale-[1.02]"
                       />
                     </span>
-                    <span className="mt-2.5 block text-sm leading-snug text-mist transition-colors lg:group-hover:text-ice-white">{item.caption[lang]}</span>
+                    <span className="mt-2.5 block text-sm leading-snug text-body transition-colors lg:group-hover:text-ink">{item.caption[lang]}</span>
                   </button>
                 </li>
               ))}
@@ -143,11 +143,11 @@ export function Gallery({ shots, lang }: Props) {
         onKeyDown={onKeyDown}
         onClick={onClick}
         onClose={() => setZoomed(false)}
-        className="lightbox m-0 h-dvh max-h-none w-screen max-w-none bg-midnight/96 p-0 text-ice-white outline-none backdrop:bg-transparent"
+        className="lightbox always-dark m-0 h-dvh max-h-none w-screen max-w-none bg-page/96 p-0 text-ink outline-none backdrop:bg-transparent"
       >
         <div data-close className="flex h-full flex-col pb-4">
           <div data-close className="flex items-center justify-between gap-4 px-4 pt-4 md:px-6">
-            <p className="font-mono text-xs text-slate">
+            <p className="font-mono text-xs text-muted">
               {current + 1} / {ordered.length} · {shot.admin ? t.shotsAdmin : t.shotsSite}
             </p>
             <div className="flex gap-2">
@@ -194,7 +194,7 @@ export function Gallery({ shots, lang }: Props) {
                 className={
                   zoomed
                     ? "w-[200%] max-w-none cursor-zoom-out"
-                    : "aspect-video w-[min(100cqw,calc((100cqh-4rem)*16/9))] shrink-0 cursor-zoom-in rounded-[14px] border border-line bg-deep-navy object-contain md:w-[min(100cqw,calc((100cqh-3rem)*16/9))]"
+                    : "aspect-video w-[min(100cqw,calc((100cqh-4rem)*16/9))] shrink-0 cursor-zoom-in rounded-[14px] border border-line bg-band object-contain md:w-[min(100cqw,calc((100cqh-3rem)*16/9))]"
                 }
               />
               {!zoomed && pager}

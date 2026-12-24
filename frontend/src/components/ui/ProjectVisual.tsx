@@ -25,21 +25,21 @@ export function ProjectVisual({ project, lang, alt = "", className = "", compact
   }
 
   return (
-    <div className={`flex h-full flex-col bg-deep-navy font-mono ${compact ? "gap-4 p-5 text-xs sm:p-6" : "gap-5 p-6 text-sm sm:p-8"} ${className}`}>
-      <p aria-hidden="true" className="text-slate">
-        <span className="text-signal-blue">$</span> ls {project.slug}/
+    <div className={`flex h-full flex-col bg-band font-mono ${compact ? "gap-4 p-5 text-xs sm:p-6" : "gap-5 p-6 text-sm sm:p-8"} ${className}`}>
+      <p aria-hidden="true" className="text-muted">
+        <span className="text-accent">$</span> ls {project.slug}/
       </p>
-      <ul aria-label={t.work.features} className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-ice-white sm:grid-cols-3">
+      <ul aria-label={t.work.features} className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-ink sm:grid-cols-3">
         {project.features[lang].map((feature) => (
           <li key={feature}>
             {feature.replaceAll(" ", "-")}
-            <span aria-hidden="true" className="text-slate">
+            <span aria-hidden="true" className="text-muted">
               /
             </span>
           </li>
         ))}
       </ul>
-      <p className="text-xs text-slate">
+      <p className="text-xs text-muted">
         <span aria-hidden="true"># </span>
         {t.work.screenshotSoon}
       </p>

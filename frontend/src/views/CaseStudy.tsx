@@ -29,8 +29,8 @@ interface Props {
 // Kis, kódkomment stílusú blokkcím (h2), mint a kezdőlap szekcióinak címkéje.
 function Label({ children }: { children: string }) {
   return (
-    <h2 className="font-mono text-sm font-normal text-slate">
-      <span aria-hidden="true" className="text-signal-blue">
+    <h2 className="font-mono text-sm font-normal text-muted">
+      <span aria-hidden="true" className="text-accent">
         {"// "}
       </span>
       {children}
@@ -47,14 +47,14 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
   // Szerep · év, cím és alcím: mindkét elrendezés teteje.
   const title = (
     <>
-      <p className="font-mono text-xs tracking-[0.08em] text-slate uppercase">
+      <p className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
         {project.role[lang]} · {project.year}
       </p>
       {/* Telefonon kisebb betűk: a cím a kezdőlap szekciócímeihez, a szöveg a kártyákhoz igazodik. */}
       <h1 className="mt-5 text-[1.875rem] leading-[1.1] font-semibold tracking-[-0.03em] md:text-[clamp(2.5rem,3vw+1rem,3.75rem)] md:leading-[1.05]">
         {project.title}
       </h1>
-      <p className="mt-3 text-lg text-mist md:mt-4 md:text-xl">{project.tagline[lang]}</p>
+      <p className="mt-3 text-lg text-body md:mt-4 md:text-xl">{project.tagline[lang]}</p>
     </>
   );
 
@@ -71,8 +71,8 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
           </a>
         ) : (
           project.status && (
-            <p className="inline-flex items-center gap-3 text-sm text-mist">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal-blue" />
+            <p className="inline-flex items-center gap-3 text-sm text-body">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
               {project.status[lang]}
             </p>
           )
@@ -92,7 +92,7 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
 
   return (
     <article className="mx-auto max-w-280 px-5 pt-10 pb-24 md:px-8 md:pt-14 xl:px-0">
-      <a href={list.href} className="inline-flex items-center gap-2 font-mono text-sm text-slate transition-colors hover:text-ice-white">
+      <a href={list.href} className="inline-flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-ink">
         <span aria-hidden="true">←</span>
         {list.label}
       </a>
@@ -127,7 +127,7 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
           <Label>{t.work.highlights}</Label>
           <ul className="mt-5 space-y-4 md:mt-6 md:space-y-5">
             {project.highlights[lang].map((item) => (
-              <li key={item} className="border-l-2 border-signal-blue/50 pl-4 text-[0.9375rem] leading-relaxed text-ice-white/90 md:text-[1.0625rem]">
+              <li key={item} className="border-l-2 border-accent/50 pl-4 text-[0.9375rem] leading-relaxed text-ink/90 md:text-[1.0625rem]">
                 {item}
               </li>
             ))}
@@ -150,7 +150,7 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
           {/* A beúszás csak a címen és a sziget csoportjain van, a nagyító ablak így nem kerül mozgó blokkba. */}
           <div data-reveal>
             <Label>{t.work.screenshots}</Label>
-            {project.screenshotNote && <p className="mt-2 text-sm text-slate">{project.screenshotNote[lang]}</p>}
+            {project.screenshotNote && <p className="mt-2 text-sm text-muted">{project.screenshotNote[lang]}</p>}
           </div>
           <div className="mt-6 md:mt-8">{gallery}</div>
         </section>
@@ -171,8 +171,8 @@ export function CaseStudy({ project, lang, next, children, gallery }: Props) {
         </a>
         {next ? (
           <a href={paths(lang).project(next.slug)} className="group text-right sm:ml-auto">
-            <span className="block font-mono text-xs tracking-[0.08em] text-slate uppercase">{t.work.next}</span>
-            <span className="mt-1 inline-flex items-center gap-2 text-lg font-semibold text-ice-white transition-colors group-hover:text-signal-blue">
+            <span className="block font-mono text-xs tracking-[0.08em] text-muted uppercase">{t.work.next}</span>
+            <span className="mt-1 inline-flex items-center gap-2 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
               {next.title}
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 →

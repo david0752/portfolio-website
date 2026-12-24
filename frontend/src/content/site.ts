@@ -6,6 +6,7 @@
 
 import type { Lang } from "../i18n/index.ts";
 import type { Project } from "../types/project.ts";
+import { CONTACT_PHONE } from "../utils/contact.ts";
 
 export const OWNER = {
   name: { hu: "Szántó Dávid", en: "Dávid Szántó" } satisfies Record<Lang, string>,
@@ -67,6 +68,7 @@ export function profileJsonLd(lang: Lang, site: URL, pageUrl: string, jobTitle: 
         url: site.href,
         jobTitle,
         description,
+        telephone: CONTACT_PHONE,
         address: { "@type": "PostalAddress", addressLocality: OWNER.locality, addressCountry: OWNER.countryCode },
         knowsAbout: ALL_TECH,
         knowsLanguage: ["hu", "en"],

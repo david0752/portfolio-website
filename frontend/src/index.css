@@ -10,20 +10,69 @@
 /* Hover a képernyőméret szerint (lg: hover), nem a böngésző érintés-jelzése szerint, így laptopon mindig működik. */
 @custom-variant hover (&:hover);
 
-@theme {
-  --color-midnight: #070b14;
-  --color-deep-navy: #0c1322;
-  --color-card-navy: #101a2e;
-  --color-card-navy-hi: #16223a;
-  --color-line: #1c2a44;
-  --color-ice-white: #e8eef8;
-  --color-mist: #a9b6cb;
-  --color-slate: #7d8ba3;
-  --color-signal-blue: #5b9bff;
-  --color-signal-blue-hover: #7fb1ff;
-  --color-signal-blue-pressed: #4485f0;
-  --color-neon-cyan: #4de3ff;
+/*
+ * A két téma színei, szerepük szerint nevezve. Alap a sötét; a világost a <html data-theme="light"> kapcsolja (Layout.astro
+ * head-je és utils/theme.ts). Az always-dark rész világos témában is sötét marad (képre írt szöveg, nagyító ablak);
+ * utility, így lg:always-dark formában is használható.
+ */
+@utility always-dark {
+  --page: #070b14;
+  --band: #0c1322;
+  --card: #101a2e;
+  --card-hi: #16223a;
+  --line: #1c2a44;
+  --ink: #e8eef8;
+  --body: #a9b6cb;
+  --muted: #7d8ba3;
+  --accent: #5b9bff;
+  --accent-hover: #7fb1ff;
+  --accent-pressed: #4485f0;
+  --on-accent: #070b14;
+  --neon: #4de3ff;
+  color-scheme: dark;
+}
 
+:root {
+  @apply always-dark;
+}
+
+:root[data-theme="light"] {
+  --page: #f8f9fc;
+  --band: #eef1f7;
+  --card: #ffffff;
+  --card-hi: #dfe6f1;
+  --line: #d3dbe8;
+  --ink: #0d1728;
+  --body: #3d4a62;
+  --muted: #5a6780;
+  --accent: #1a5bd0;
+  --accent-hover: #1549ab;
+  --accent-pressed: #103a89;
+  --on-accent: #ffffff;
+  --neon: #0a7f9e;
+  color-scheme: light;
+}
+
+/* Csak világos témában érvényes osztályok (pl. light:hidden). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-card: var(--card);
+  --color-card-hi: var(--card-hi);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-on-accent: var(--on-accent);
+  --color-neon: var(--neon);
+}
+
+@theme {
   --font-sans: "Geist Variable", system-ui, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
 
@@ -32,16 +81,14 @@
 
 @layer base {
   html {
-    background: var(--color-midnight);
-    color: var(--color-mist);
+    background: var(--page);
+    color: var(--body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
-    /* Sötét natív vezérlők (pl. a témaválasztó legördülő listája). */
-    color-scheme: dark;
     /* Görgetősáv az oldal színeiben: vékony, a sáv a háttérbe olvad, a fogantyú visszafogott kékesszürke (elég világos, hogy látsszon). */
-    --scrollbar-thumb: color-mix(in srgb, var(--color-slate) 45%, var(--color-midnight));
-    scrollbar-color: var(--scrollbar-thumb) var(--color-midnight);
+    --scrollbar-thumb: color-mix(in srgb, var(--muted) 45%, var(--page));
+    scrollbar-color: var(--scrollbar-thumb) var(--page);
     scrollbar-width: thin;
   }
 
@@ -58,7 +105,7 @@
   h1,
   h2,
   h3 {
-    color: var(--color-ice-white);
+    color: var(--ink);
     text-wrap: balance;
   }
 
@@ -70,28 +117,28 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: var(--color-midnight);
+      background: var(--page);
     }
 
     ::-webkit-scrollbar-thumb {
       background: var(--scrollbar-thumb);
-      border: 2px solid var(--color-midnight);
+      border: 2px solid var(--page);
       border-radius: 999px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--color-signal-blue);
+      background: var(--accent);
     }
   }
 
   ::selection {
-    background: rgb(91 155 255 / 0.3);
-    color: var(--color-ice-white);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--ink);
   }
 
   /* Neon szabály 3: billentyűzetes fókusz. */
   :focus-visible {
-    outline: 2px solid var(--color-neon-cyan);
+    outline: 2px solid var(--neon);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -127,7 +174,7 @@
 }
 
 .status-dot {
-  box-shadow: 0 0 10px rgb(77 227 255 / 0.6);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 60%, transparent);
   animation: soft-pulse 3s ease-in-out infinite;
 }
 
@@ -165,16 +212,16 @@
 
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(28 42 68 / 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(28 42 68 / 0.55) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
 }
 
 .hero-grid-glow {
   background-image:
-    radial-gradient(circle 220px at var(--mx) var(--my), rgb(91 155 255 / 0.07), transparent 70%),
-    linear-gradient(to right, rgb(91 155 255 / 0.7) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(91 155 255 / 0.7) 1px, transparent 1px);
+    radial-gradient(circle 220px at var(--mx) var(--my), color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 70%, transparent) 1px, transparent 1px);
   background-size:
     100% 100%,
     var(--grid-size) var(--grid-size),
@@ -209,7 +256,7 @@
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), rgb(91 155 255 / 0.1), transparent 70%);
+    background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
     opacity: 0;
     transition: opacity 400ms var(--ease-out-soft);
   }
@@ -219,13 +266,22 @@
   }
 }
 
+/* Technológia-logók (ui/TechChip.tsx): a márkaszín témánkénti változata. */
+.tech-logo {
+  fill: var(--on-dark);
+}
+
+[data-theme="light"] .tech-logo {
+  fill: var(--on-light);
+}
+
 /* Neon szabály 4: projektkártya hover (csak nagy képernyőn). */
 @media (min-width: 1024px) {
   .project-card:hover {
-    border-color: var(--color-signal-blue);
+    border-color: var(--accent);
     box-shadow:
-      0 0 0 1px rgb(91 155 255 / 0.4),
-      0 0 32px rgb(91 155 255 / 0.12);
+      0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent),
+      0 0 32px color-mix(in srgb, var(--accent) 12%, transparent);
   }
 }
 
